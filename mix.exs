@@ -36,6 +36,7 @@ defmodule HelpdeskCommander.MixProject do
         "docs/TASKS.md",
         "docs/IMPLEMENTATION_PLAN.md",
         "docs/AGENT_WORKFLOW.md",
+        "docs/TRUNK_POLICY.md",
         "docs/adr/0001-local-first-trunk-based-development.md",
         "docs/CODE_QUALITY.md",
         "docs/ELIXIR_UPGRADE.md",
@@ -81,6 +82,7 @@ defmodule HelpdeskCommander.MixProject do
         ],
         "Agent Workflow": [
           "docs/AGENT_WORKFLOW.md",
+          "docs/TRUNK_POLICY.md",
           "docs/adr/0001-local-first-trunk-based-development.md"
         ],
         Miscellaneous: [

@@ -394,6 +394,13 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md) を正本とする。
 Backlog の Markdown を直接編集せず、必ず `backlog` CLI を使う。
 
+## Trunk 運用
+
+正式規約は [docs/TRUNK_POLICY.md](docs/TRUNK_POLICY.md)。
+タスクは最新の `origin/main` を基点に、所有を明確にした worktree で扱う。
+統合前に `elixir priv/ci/check_integration.exs` で基点・未コミット変更・`mix verify` を確認し、
+失敗・未実行・基点ずれでは統合しない。push と GitHub 設定変更は明示承認を得る。
+
 ## ルールと強制手段の対応表
 
 規約は検査への索引として扱う。検査が実装され検証されるまで、対応する本文の規約を削除しない。
@@ -429,4 +436,11 @@ Backlog の Markdown を直接編集せず、必ず `backlog` CLI を使う。
 | AC010 | テンプレートの `Enum.each` | HEEx コメント |
 | AC011 | 実在しない `extras` | `.md` のみ対象 |
 | AC012 | テストの `Process.sleep` | コメント・文字列 |
+
+
+### Trunk 運用（統合制御）
+
+- 実装: `priv/ci/check_integration.exs`、試験: `test/ci/integration_check_test.exs`
+- 実行: `elixir priv/ci/check_integration.exs`（`BASE_REF` 既定 `origin/main`、`VERIFY_CMD` 既定 `mix verify`）
+- 停止条件: 基点が進んでいる、未コミット変更がある（`STRICT_DIRTY=1`）、`VERIFY_CMD` が失敗または未実行
 
