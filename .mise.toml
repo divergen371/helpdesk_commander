@@ -1,0 +1,3 @@
+# mise 専用のツールはここで固定する。`.tool-versions` は asdf でも読める形式に保つ。
+[tools]
+"http:tla2tools" = { version = "1.7.4", url = "https://github.com/tlaplus/tlaplus/releases/download/v1.7.4/tla2tools.jar" }

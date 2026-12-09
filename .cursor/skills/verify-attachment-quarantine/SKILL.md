@@ -39,7 +39,8 @@ cd spec && JAR="$(mise where 'http:tla2tools@1.7.4')/tla2tools.jar" && java -XX:
   -cp "$JAR" tlc2.TLC -config attachment_lifecycle.cfg -deadlock attachment_lifecycle.tla
 ```
 
-- ツールはリポジトリで固定済み: `.tool-versions` に `http:tla2tools 1.7.4` と `java temurin-25.0.5.1+2.0.LTS`。fresh checkout では `mise install` だけで揃う
+- ツールはリポジトリで固定済み: `tla2tools 1.7.4` は `.mise.toml`（URL 付き）、
+  `java temurin-25.0.5.1+2.0.LTS` は `.tool-versions`。fresh checkout では `mise install` だけで揃う
 - jar のパスを本文に直書きしない（`mise where` で解決する。バージョンを上げたら `.tool-versions` も更新する）
 - 状態数は 27 程度、実行は 1 秒未満
 - 安全性だけを見たいとき: `-config attachment_lifecycle.safety.cfg`（性質 1 のみ。他は全性質の cfg で見る）

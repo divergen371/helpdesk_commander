@@ -113,6 +113,20 @@ PlaceFailed ==
   /\ status' = "failed"
   /\ UNCHANGED <<loc, verdict>>
 
+\* clean/ からの demote が失敗した場合。実体は clean/ に残ったまま failed になる。
+\* 配信は status で拒否するため、実体の位置だけでは防げない。
+PlaceFailedFromClean ==
+  /\ status \in {"pending", "failed", "clean"}
+  /\ loc = "clean"
+  /\ status' = "failed"
+  /\ UNCHANGED <<loc, verdict>>
+
+\* rescan_existing/1 が enqueue に失敗した場合。clean/ の実体は動かさず failed にする。
+RescanEnqueueFailed ==
+  /\ status = "clean"
+  /\ status' = "failed"
+  /\ UNCHANGED <<loc, verdict>>
+
 \* rescan_outdated/1: clean を pending に戻してジョブを積む。実体には触らない。
 Sweep ==
   /\ status = "clean"
@@ -144,6 +158,8 @@ Next ==
   \/ WorkerScanErrorFromQuarantine
   \/ WorkerScanErrorFromClean
   \/ PlaceFailed
+  \/ PlaceFailedFromClean
+  \/ RescanEnqueueFailed
   \/ Sweep
   \/ AdminRescan
   \/ Override
@@ -165,9 +181,10 @@ InfectedBytesQuarantined ==
   (verdict = "infected") => (loc = "quarantine")
 
 (***************************************************************************)
-(* 性質 3（隔離）: failed の実体も配信ディレクトリに残さない。                  *)
+(* 性質 3（隔離）: 配信可能な状態のバイトだけを clean/ に置く。                 *)
+(* failed でも、demote や enqueue の失敗で実体が clean/ に残る経路がある      *)
+(* （PlaceFailedFromClean / RescanEnqueueFailed）。配信の可否は download_path/1 *)
+(* と downloadable?/1 が status で判定するため、位置だけを不変条件にしない。   *)
 (***************************************************************************)
-FailedBytesQuarantined ==
-  (status = "failed") => (loc = "quarantine")
 
 ====
