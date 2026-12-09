@@ -37,6 +37,31 @@ defmodule HelpdeskCommander.CI.IntegrationCheckTest do
     assert output =~ "verify_failed"
   end
 
+  test "stops when the base is ahead of the candidate" do
+    # HEAD を親に持つ合成コミットを作り、それを基点として渡す。作業ツリーは触らない。
+    tree = git!(["rev-parse", "HEAD^{tree}"])
+
+    ahead =
+      git!([
+        "-c",
+        "user.name=test",
+        "-c",
+        "user.email=test@example.com",
+        "commit-tree",
+        tree,
+        "-p",
+        "HEAD",
+        "-m",
+        "ahead"
+      ])
+
+    {output, status} = run(%{"BASE_REF" => ahead, "VERIFY_CMD" => "true", "STRICT_DIRTY" => "0"})
+
+    assert status == 1, output
+    assert output =~ ~s("status": "FAIL")
+    assert output =~ "base_ahead"
+  end
+
   test "stops when the base ref does not exist" do
     # CI のチェックアウトには origin/main が無いことがある。未知の基点は
     # 成功扱いにせず ERROR（exit 2）で止める。
@@ -65,6 +90,11 @@ defmodule HelpdeskCommander.CI.IntegrationCheckTest do
       env: [{"EVIDENCE_PATH", ""} | Enum.to_list(env)],
       stderr_to_stdout: true
     )
+  end
+
+  defp git!(args) do
+    {out, 0} = System.cmd("git", args, cd: @root, stderr_to_stdout: true, env: [])
+    String.trim(out)
   end
 
   defp restore(name, nil), do: System.delete_env(name)

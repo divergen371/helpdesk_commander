@@ -16,10 +16,11 @@
 - 統合入口: `priv/ci/check_integration.exs` が「基点が進んでいないか」「未コミット変更がないか」
   「`VERIFY_CMD` が成功したか」を確認し、失敗・未実行・基点ずれで exit 1 にする
 - 証跡: 実行コマンドと終了コードを `EVIDENCE_PATH` に JSON で残す。保存先は CI artifact と
-  `docs/audit/evidence/`。管理者はリポジトリ所有者。`main` の保護が無いため、この証跡は自己申告として扱い、
-  独立した強制とはみなさない
-- CI・PR・公開・デプロイ: 既存の `.github/workflows/ci.yml` を維持する。`main` は未保護で必須チェックも未設定。
-  deploy ジョブは無い。保護設定の変更は明示承認を要する
+  `docs/audit/evidence/`。管理者はリポジトリ所有者。`protect-main` は必須チェックを強制するが、
+  証跡の差し替えや基準変更を独立に検知する仕組みではないため、この証跡は自己申告として扱う
+- CI・PR・公開・デプロイ: 既存の `.github/workflows/ci.yml` を維持する。`protect-main` ルールセットが
+  有効で、PR と `pullfrog` / `pullfrog-approval` / `Quality gate summary` を必須にする。
+  merge queue・CODEOWNERS・deploy ジョブは無い。保護設定の変更は明示承認を要する
 - 停止・復旧・期限付き例外: 統合制御が止めたら、基点を取り直すか検証を通してから再実行する。
   規約を撤回するときは、このファイルと ADR を同じコミットで戻す
 
@@ -27,7 +28,7 @@
 
 | 条項 | 強制手段 | 強制範囲 | 残る回避経路 | 動作確認の証跡 |
 | --- | --- | --- | --- | --- |
-| 候補は最新の `origin/main` の子孫 | `priv/ci/check_integration.exs` | ローカルで実行した主体 | 実行を省略できる、直接 push できる | `test/ci/integration_check_test.exs` |
+| 候補は最新の `origin/main` の子孫 | `priv/ci/check_integration.exs` | ローカルで実行した主体 | ローカル入口の実行を省略できる（リモートは `protect-main` が PR を要求） | `test/ci/integration_check_test.exs` |
 | 検証が成功した候補のみ統合 | `mix verify` と `check_integration.exs` | 同上 | 同上、CI 未設定 | 同上 |
 | 規約違反を検出する | `priv/ci/check_agent_conventions.exs` | `mix precommit` と夜間 CI | 既知の回避可能な書き方（検査ヘッダ） | `docs/audit/evidence/mutation/` |
 | 添付検疫の状態遷移を壊さない | TLA+ と再スキャン実体テスト | 該当変更 | モデルを回さない判断 | `spec/attachment_lifecycle.tla` |
