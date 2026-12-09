@@ -357,7 +357,7 @@ backlog board               # ターミナルの Kanban
 backlog browser             # ローカル Web UI
 ```
 
-- 現在: フェーズ1〜4の主要機能は実装済み。関係グラフの調整が残り
+- 現在: フェーズ1〜4の主要機能は実装済み。残作業は Backlog.md で管理する（関係グラフの表示品質改善 HC-1 は完了）
 - フェーズ5以降: SLA・分析・外部連携・AI 意思決定支援は Backlog.md の M2〜M5 で管理
 - テスト・カバレッジの現状は [docs/STATUS.md](docs/STATUS.md)、作業履歴は [docs/Walkthrough.md](docs/Walkthrough.md)
 - エージェント向けの運用は [docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md)

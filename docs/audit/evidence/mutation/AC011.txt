@@ -1,0 +1,55 @@
+rule: AC011
+fixture: mix.exs
+checker_sha256: 6c5c8678f2e020fe7232e2a0673e1bcd048021107eed2ee57cef29ae25b20ce0
+--- real checker (expect exit 1 and [AC011]) ---
+exit: 1
+[AC011] mix.exs extras must exist and be tracked
+  /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011/mix.exs
+  found: missing or untracked extras file: docs/MISSING.md
+  fix: remove the entry or add and commit the file
+agent conventions: 1 violation(s)
+--- mutated checker, check_extras disabled (expect exit 0) ---
+exit: 0
+agent conventions: ok (12 rules)
+     warning: function present_and_tracked?/2 is unused
+     │
+ 264 │   defp present_and_tracked?(root, relative) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011-mutated.exs:264:8: AgentConventions (module)
+
+     warning: function git_root/1 is unused
+     │
+ 283 │   defp git_root(root) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011-mutated.exs:283:8: AgentConventions (module)
+
+     warning: function extras_block/1 is unused
+     │
+ 229 │   defp extras_block(content) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011-mutated.exs:229:8: AgentConventions (module)
+
+     warning: function extract_paths/3 is unused
+     │
+ 198 │   defp extract_paths(block, acc, depth0) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011-mutated.exs:198:8: AgentConventions (module)
+
+     warning: function check_extras/1 is unused
+     │
+ 181 │   defp check_extras(root) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011-mutated.exs:181:8: AgentConventions (module)
+
+     warning: function bracket_delta/1 is unused
+     │
+ 222 │   defp bracket_delta(line) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC011-mutated.exs:222:8: AgentConventions (module)
+RESULT: PASS

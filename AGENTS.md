@@ -3,17 +3,13 @@ This is a web application written using the Phoenix web framework.
 ## Project guidelines
 
 - Use `mix precommit` alias when you are done with all changes and fix any pending issues
-- Use the already included and available `:req` (`Req`) library for HTTP requests, **avoid** `:httpoison`, `:tesla`, and `:httpc`. Req is included by default and is the preferred HTTP client for Phoenix apps
 
 ### Phoenix v1.8 guidelines
 
-- **Always** begin your LiveView templates with `<Layouts.app flash={@flash} ...>` which wraps all inner content
-- The `MyAppWeb.Layouts` module is aliased in the `my_app_web.ex` file, so you can use it without needing to alias it again
-- Anytime you run into errors with no `current_scope` assign:
-  - You failed to follow the Authenticated Routes guidelines, or you failed to pass `current_scope` to `<Layouts.app>`
-  - **Always** fix the `current_scope` error by moving your routes to the proper `live_session` and ensure you pass `current_scope` as needed
-- Phoenix v1.8 moved the `<.flash_group>` component to the `Layouts` module. You are **forbidden** from calling `<.flash_group>` outside of the `layouts.ex` module
-- Out of the box, `core_components.ex` imports an `<.icon name="hero-x-mark" class="w-5 h-5"/>` component for for hero icons. **Always** use the `<.icon>` component for icons, **never** use `Heroicons` modules or similar
+- **Always** begin your LiveView templates with `<Layouts.app flash={@flash} current_user={assigns[:current_user]}>` which wraps all inner content
+- `HelpdeskCommanderWeb.Layouts` is aliased in `helpdesk_commander_web.ex`, so you can use it without needing to alias it again
+- Authenticated assigns use `current_user`, not `current_scope`. Authentication happens in the router's `live_session` blocks (`:user_required` / `:internal_required` / `:admin_required` with `on_mount: HelpdeskCommanderWeb.LiveUserAuth`). Pass `current_user` down to `<Layouts.app>`
+- `core_components.ex` provides the `<.icon name="hero-x-mark" class="w-5 h-5"/>` component; use it for icons
 - **Always** use the imported `<.input>` component for form inputs from `core_components.ex` when available. `<.input>` is imported and using it will save steps and prevent errors
 - If you override the default input classes (`<.input class="myclass px-2 py-1 rounded-lg">)`) class with your own values, no default classes are inherited, so your
 custom classes must fully style the input
@@ -29,12 +25,10 @@ custom classes must fully style the input
       @source "../../lib/my_app_web";
 
 - **Always use and maintain this import syntax** in the app.css file for projects generated with `phx.new`
-- **Never** use `@apply` when writing raw css
-- **Always** manually write your own tailwind-based components instead of using daisyUI for a unique, world-class design
-- Out of the box **only the app.js and app.css bundles are supported**
+- daisyUI is currently used (`assets/css/app.css`, `assets/vendor/`). Whether to keep or migrate away is undecided; see `docs/UNDECIDED_ITEMS.md` and do not add or remove it unilaterally
+- The layouts load two JavaScript bundles: `app.js` (deferred) and `theme.js` (blocking, so the stored theme is applied before first paint), plus `app.css`
   - You cannot reference an external vendor'd script `src` or link `href` in the layouts
   - You must import the vendor deps into app.js and app.css to use them
-  - **Never write inline <script>custom js</script> tags within templates**
 
 ### UI/UX & design guidelines
 
@@ -95,13 +89,11 @@ custom classes must fully style the input
 ## Test guidelines
 
 - **Always use `start_supervised!/1`** to start processes in tests as it guarantees cleanup between tests
-- **Avoid** `Process.sleep/1` and `Process.alive?/1` in tests
-  - Instead of sleeping to wait for a process to finish, **always** use `Process.monitor/1` and assert on the DOWN message:
-
+- **Avoid** `Process.alive?/1` in tests
+  - To wait for a process to finish, use `Process.monitor/1` and assert on the DOWN message:
       ref = Process.monitor(pid)
       assert_receive {:DOWN, ^ref, :process, ^pid, :normal}
-
-   - Instead of sleeping to synchronize before the next call, **always** use `_ = :sys.get_state/1` to ensure the process has handled prior messages
+  - To synchronize before the next call, use `_ = :sys.get_state/1` to ensure the process has handled prior messages
 <!-- phoenix:elixir-end -->
 
 <!-- phoenix:phoenix-start -->
@@ -126,8 +118,8 @@ custom classes must fully style the input
 <!-- phoenix:html-start -->
 ## Phoenix HTML guidelines
 
-- Phoenix templates **always** use `~H` or .html.heex files (known as HEEx), **never** use `~E`
-- **Always** use the imported `Phoenix.Component.form/1` and `Phoenix.Component.inputs_for/1` function to build forms. **Never** use `Phoenix.HTML.form_for` or `Phoenix.HTML.inputs_for` as they are outdated
+- Phoenix templates **always** use `~H` or .html.heex files (known as HEEx)
+- **Always** use the imported `Phoenix.Component.form/1` and `Phoenix.Component.inputs_for/1` function to build forms. **Never** use `Phoenix.HTML.inputs_for` as it is outdated
 - When building forms **always** use the already imported `Phoenix.Component.to_form/2` (`assign(socket, form: to_form(...))` and `<.form for={@form} id="msg-form">`), then access those forms in the template via `@form[:field]`
 - **Always** add unique DOM IDs to key elements (like forms, buttons, etc) when writing templates, these IDs can later be used in tests (`<.form for={@form} id="product-form">`)
 - For "app wide" template imports, you can import/alias into the `my_app_web.ex`'s `html_helpers` block, so they will be available to all LiveViews, LiveComponent's, and all modules that do `use MyAppWeb, :html` (replace "my_app" by the actual app name)
@@ -180,7 +172,7 @@ custom classes must fully style the input
       }> ...
       => Raises compile syntax error on invalid HEEx attr syntax
 
-- **Never** use `<% Enum.each %>` or non-for comprehensions for generating template content, instead **always** use `<%= for item <- @collection do %>`
+- Generate template content with `<%= for item <- @collection do %>`
 - HEEx HTML comments use `<%!-- comment --%>`. **Always** use the HEEx HTML comment syntax for template comments (`<%!-- comment --%>`)
 - HEEx allows interpolation via `{...}` and `<%= ... %>`, but the `<%= %>` **only** works within tag bodies. **Always** use the `{...}` syntax for interpolation within tag attributes, and for interpolation of values within tag bodies. **Always** interpolate block constructs (if, cond, case, for) within tag bodies using `<%= ... %>`.
 
@@ -205,7 +197,7 @@ custom classes must fully style the input
 <!-- phoenix:liveview-start -->
 ## Phoenix LiveView guidelines
 
-- **Never** use the deprecated `live_redirect` and `live_patch` functions, instead **always** use the `<.link navigate={href}>` and  `<.link patch={href}>` in templates, and `push_navigate` and `push_patch` functions LiveViews
+- Navigate with `<.link navigate={href}>` / `<.link patch={href}>` in templates and `push_navigate` / `push_patch` in LiveViews
 - **Avoid LiveComponent's** unless you have a strong, specific need for them
 - LiveViews should be named like `AppWeb.WeatherLive`, with a `Live` suffix. When you go to add LiveView routes to the router, the default `:browser` scope is **already aliased** with the `AppWeb` module, so you can just do `live "/weather", WeatherLive`
 
@@ -277,8 +269,6 @@ custom classes must fully style the input
           <% end %>
         </div>
       </div>
-
-- **Never** use the deprecated `phx-update="append"` or `phx-update="prepend"` for collections
 
 ### LiveView JavaScript interop
 
@@ -399,22 +389,44 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 
 ## このリポジトリの Backlog.md 運用
 
-- 未完了タスクの正本は `backlog/`。`docs/TASKS.md` は使い方の案内のみ。
-- 会話開始時に `backlog instructions overview`、実装前に `backlog instructions task-execution` を実行する。
-- 1セッションにつき1タスクだけ進める。開始時に `backlog task edit HC-x -s "In Progress"`。
-- 実装計画はタスク開始後に `--notes` へ記録する。作成時に投機的な計画を書かない。
-- 受け入れ条件は `--check-ac` で確認し、検証後に `--final-summary` と `-s Done` で閉じる。
-- Backlog の Markdown を直接編集せず、必ず `backlog` CLI を使う。
-- 詳細な手順と Hermes Agent 向けプロンプトは `docs/AGENT_WORKFLOW.md` を参照する。
-- コミット・push はユーザーが明示的に指示するまで行わない。
+未完了タスクの正本は `backlog/`。エージェント向けの実行手順（会話開始時のコマンド、
+1セッション1タスク、計画と受け入れ条件、完了時の検証）は
+[docs/AGENT_WORKFLOW.md](docs/AGENT_WORKFLOW.md) を正本とする。
+Backlog の Markdown を直接編集せず、必ず `backlog` CLI を使う。
 
 ## ルールと強制手段の対応表
 
+規約は検査への索引として扱う。検査が実装され検証されるまで、対応する本文の規約を削除しない。
+
 | ルール | 強制手段 |
 | --- | --- |
-| `clamd` の `mem_limit` は `3g` 以上（`ConcurrentDatabaseReload` ピーク対策） | `test/helpdesk_commander/attachments/compose_config_test.exs`（`mix test` / CI） |
-| `clamav-db-updater` の `mem_limit` は `2g` 以上（`freshclam` DB テスト対策） | `test/helpdesk_commander/attachments/compose_config_test.exs`（`mix test` / CI） |
-| 添付の検疫ライフサイクル（`scan_status` と `quarantine/`・`clean/` の実体）に触れたら、TLA+ モデルを回す。`scan_source` / `place_bytes` / 再スキャン / 解除の順序や対象を変えた変更は必須 | `.cursor/skills/verify-attachment-quarantine/SKILL.md` のコマンド（`spec/attachment_lifecycle.tla` を TLC で検査）+ `test/helpdesk_commander/helpdesk/attachments_rescan_storage_test.exs` |
+
+| `clamd` の `mem_limit` は `3g` 以上（`ConcurrentDatabaseReload` ピーク対策） | compose 設定テスト（`test/helpdesk_commander/attachments/compose_config_test.exs`、`mix test` / CI） |
+| `clamav-db-updater` の `mem_limit` は `2g` 以上（`freshclam` DB テスト対策） | 同上 |
+| 添付の検疫ライフサイクル（`scan_status` と `quarantine/`・`clean/` の実体）に触れたら、TLA+ モデルを回す。`scan_source` / `place_bytes` / 再スキャン / 解除の順序や対象を変えた変更は必須 | TLC モデル検査（`.cursor/skills/verify-attachment-quarantine/SKILL.md`、`spec/attachment_lifecycle.tla`）+ `test/helpdesk_commander/helpdesk/attachments_rescan_storage_test.exs` |
 | PR を出す前に CI と同じ判定を `mix verify` で回す。赤のまま PR を出さない | `mix verify`（`mix.exs` の alias = `quality` + `deps.audit` + `check_audit.exs` + `sobelow` + `npm audit`）。CI の `Dependency audit` ジョブと同じ判定 |
 | PR は base（`main`）の最新を取り込んでから出す | CI `Branch is up to date with main`（`Quality gate summary` の `needs` に含まれるため required check として落ちる） |
 | `.tool-versions` を変えたら live docs（`QUICKSTART.md` / `docs/STATUS.md` / `docs/ELIXIR_UPGRADE.md`）のツールチェーン表記も同じコミットで更新する | `test/docs_toolchain_test.exs`（`mix test` / CI）。除外は `docs/Walkthrough.md`（歴史的ログ）と `doc/`（ExDoc 生成物）のみ |
+
+### 静的検査（AC001–AC012）
+
+- 実装: `priv/ci/check_agent_conventions.exs`
+- 実行: `mix precommit`、夜間 CI。単体は `elixir priv/ci/check_agent_conventions.exs`
+- 検査自体: `test/ci/agent_conventions_test.exs`（違反・正常・コメントのみの fixture）
+- 限界: `.ex` は文字列・ヒアドキュメント・コメント・シジル内容を除去し、`~H` の本文だけ HEEx として検査する。`#{...}` の補間式と sigil 内容は対象外
+
+| ID | 禁止 | 例外 |
+| --- | --- | --- |
+| AC001 | `@apply` | CSS コメント |
+| AC002 | `Req` 以外の HTTP クライアント（`HTTPoison` / `Tesla` / `:httpc`） | コメント・文字列・ヒアドキュメント |
+| AC003 | `layouts.ex` 外の `flash_group` | `components/layouts.ex` 自体 |
+| AC004 | インライン `<script>` | `src=` 付き、colocated hook |
+| AC005 | `live_redirect` / `live_patch` | コメント・文字列 |
+| AC006 | `phx-update` の append/prepend | HEEx コメント |
+| AC007 | `~E` | ヒアドキュメント・コメント |
+| AC008 | `Phoenix.HTML.form_for` | コメント・文字列 |
+| AC009 | `Heroicons.*` | コメント・文字列 |
+| AC010 | テンプレートの `Enum.each` | HEEx コメント |
+| AC011 | 実在しない `extras` | `.md` のみ対象 |
+| AC012 | テストの `Process.sleep` | コメント・文字列 |
+

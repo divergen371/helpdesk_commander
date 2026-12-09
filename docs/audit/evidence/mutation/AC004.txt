@@ -1,0 +1,27 @@
+rule: AC004
+fixture: lib/x.html.heex
+checker_sha256: 6c5c8678f2e020fe7232e2a0673e1bcd048021107eed2ee57cef29ae25b20ce0
+--- real checker (expect exit 1 and [AC004]) ---
+exit: 1
+[AC004] inline <script> tags are not allowed
+  /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC004/lib/x.html.heex:1
+  found: <script
+  fix: move the code to an esbuild entry point and load it from the layout
+agent conventions: 1 violation(s)
+--- mutated checker, check_inline_script disabled (expect exit 0) ---
+exit: 0
+agent conventions: ok (12 rules)
+     warning: function line_at/2 is unused
+     │
+ 341 │   defp line_at(text, offset) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC004-mutated.exs:341:8: AgentConventions (module)
+
+     warning: function check_inline_script/1 is unused
+     │
+ 137 │   defp check_inline_script(root) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC004-mutated.exs:137:8: AgentConventions (module)
+RESULT: PASS

@@ -52,12 +52,12 @@ defmodule HelpdeskCommander.Attachments.SignaturesTest do
   test "freshness is fresh within the threshold and stale beyond it" do
     Application.put_env(:helpdesk_commander, :attachment_signature_max_age_hours, 24)
 
-    {:ok, _} =
+    {:ok, _signature} =
       Signatures.record(%{signature_at: DateTime.add(DateTime.utc_now(), -2, :hour), status: "ok"})
 
     assert {:ok, :fresh} = Signatures.freshness()
 
-    {:ok, _} =
+    {:ok, _signature} =
       Signatures.record(%{signature_at: DateTime.add(DateTime.utc_now(), -48, :hour), status: "ok"})
 
     assert {:ok, :stale} = Signatures.freshness()
@@ -65,7 +65,7 @@ defmodule HelpdeskCommander.Attachments.SignaturesTest do
 
   test "ensure_fresh warns but allows by default" do
     Application.put_env(:helpdesk_commander, :attachment_signature_enforce, false)
-    {:ok, _} = Signatures.record(%{signature_at: DateTime.add(DateTime.utc_now(), -72, :hour)})
+    {:ok, _signature} = Signatures.record(%{signature_at: DateTime.add(DateTime.utc_now(), -72, :hour)})
 
     assert :ok = Signatures.ensure_fresh()
 
@@ -78,12 +78,12 @@ defmodule HelpdeskCommander.Attachments.SignaturesTest do
 
     assert {:error, :signature_stale} = Signatures.ensure_fresh()
 
-    {:ok, _} =
+    {:ok, _signature} =
       Signatures.record(%{signature_at: DateTime.add(DateTime.utc_now(), -72, :hour), status: "ok"})
 
     assert {:error, :signature_stale} = Signatures.ensure_fresh()
 
-    {:ok, _} =
+    {:ok, _signature} =
       Signatures.record(%{signature_at: DateTime.add(DateTime.utc_now(), -1, :hour), status: "ok"})
 
     assert :ok = Signatures.ensure_fresh()

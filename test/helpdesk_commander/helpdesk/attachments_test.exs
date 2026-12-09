@@ -666,7 +666,7 @@ defmodule HelpdeskCommander.Helpdesk.AttachmentsTest do
     {:ok, external_attachment} =
       Attachments.ingest(external_ticket, external_requester, upload("photo.png", png_bytes(), "image/png"))
 
-    {_, external_attachment} = {nil, scan!(external_attachment)}
+    {_unused, external_attachment} = {nil, scan!(external_attachment)}
 
     assert {:ok, _attachment} = Attachments.fetch_for_download(external_attachment.id, external_requester)
 

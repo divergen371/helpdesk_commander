@@ -10,6 +10,8 @@ PR とローカルで同じ判定になるよう、品質ゲートを一本化�
 | compile（警告をエラー化） | `mix precommit` | precommit | ブロック |
 | format | `mix precommit` | precommit | ブロック |
 | Credo（strict） | `mix precommit` | precommit | ブロック |
+| Credo（test 設定） | `mix precommit`（`mix credo -C test --strict`） | precommit / quality-nightly | ブロック |
+| エージェント規約（静的検査） | `mix precommit` | precommit / quality-nightly | ブロック |
 | テスト | `mix precommit` | precommit / coverage | ブロック |
 | Ash codegen 差分 | `mix ash.codegen --check` | precommit | ブロック |
 | Dialyzer | `mix dialyzer` | dialyzer | ブロック |
@@ -31,9 +33,34 @@ mix quality            # precommit + ash.codegen --check + dialyzer
 mix quality.coverage   # coveralls.json + ラチェット判定
 ```
 
-`mix precommit` は compile（`--warnings-as-errors`）/ format / credo strict / test を実行する。
+`mix precommit` は compile（`--warnings-as-errors`）/ format / credo strict /
+credo test 設定 / test を実行する。
 ローカルの format は書き込みモードなので、CI では別途 `mix format --check-formatted` を
 実行して未整形をブロックする。
+
+### Credo の test 設定について
+
+`.credo.exs` の `test` 設定はテストコード向けの最小限の検査で、
+`mix credo -C test --strict` として `mix precommit` と夜間ジョブで実行する。
+全検査を有効にしている。
+
+以前は Credo 1.7.15 が Elixir 1.20 のシジルで
+`Credo.Code.Token.position/1` に `FunctionClauseError` を起こすため
+`SpaceAroundOperators` だけを外していたが、1.7.19 で解消したため戻した。
+`mix deps.update credo` で 1.7.19 に固定している。
+
+## エージェント規約の静的検査
+
+`priv/ci/check_agent_conventions.exs` が 12 の規約（AC001〜AC012）を検査する。
+違反があれば exit 1。`mix precommit`、夜間ジョブ、単体実行
+（`mix run --no-start priv/ci/check_agent_conventions.exs`）で動かす。
+規約・例外・限界の一覧は `AGENTS.md` の「ルールと強制手段の対応表」を正本とする。
+
+検査自体は `test/ci/agent_conventions_test.exs` が、違反・正常・コメントのみ・
+エッジケース（`~H` 埋め込み、複数行タグ、属性の変形）の fixture で検証する。
+`.ex` は文字列・チャーリスト・ヒアドキュメント・コメント・シジル内容を空白に置換し、
+`~H` の内容だけ HEEx として検査する。`.heex` は HEEx コメントだけを空白にする。
+`#{...}` の補間式は文字列として扱う。glob は `lib/`、`test/`、`assets/css/`、`mix.exs` に限る。
 
 ## カバレッジのラチェット
 

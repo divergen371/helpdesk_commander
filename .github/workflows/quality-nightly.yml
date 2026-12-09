@@ -82,6 +82,12 @@ jobs:
       - name: Credo
         run: mix credo --strict
 
+      - name: Credo (test files)
+        run: mix credo -C test --strict
+
+      - name: Agent conventions
+        run: mix run --no-start priv/ci/check_agent_conventions.exs
+
       - name: Verify migrations match resources
         run: mix ash.codegen --check
 

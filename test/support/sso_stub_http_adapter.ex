@@ -30,7 +30,7 @@ defmodule HelpdeskCommander.SSOStubHTTPAdapter do
       {:get, true, false} ->
         respond(200, Jason.encode!(@openid_configuration))
 
-      {:post, _, true} ->
+      {:post, _method, true} ->
         respond(200, token_response())
 
       _other ->

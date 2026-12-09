@@ -18,7 +18,7 @@ defmodule HelpdeskCommanderWeb.RelationGraphLiveTest do
     root = create_ticket!(user, "Root")
     related = create_ticket!(user, "Related")
 
-    {:ok, _} = TicketRelations.create_link(root, related.id, "related", user)
+    {:ok, _link} = TicketRelations.create_link(root, related.id, "related", user)
 
     conn = log_in(conn, user)
     {:ok, view, _html} = live(conn, ~p"/relations")
@@ -32,7 +32,7 @@ defmodule HelpdeskCommanderWeb.RelationGraphLiveTest do
     user = create_user!(company)
     root = create_ticket!(user, "Root")
     related = create_ticket!(user, "Related")
-    {:ok, _} = TicketRelations.create_link(root, related.id, "blocks", user)
+    {:ok, _link} = TicketRelations.create_link(root, related.id, "blocks", user)
 
     assert {:ok, %{nodes: nodes, edges: edges}} = TicketGraph.build_overview(company.id)
     assert length(nodes) == 2
@@ -46,7 +46,7 @@ defmodule HelpdeskCommanderWeb.RelationGraphLiveTest do
     first = create_ticket!(user, "First")
     second = create_ticket!(user, "Second")
     _third = create_ticket!(user, "Third")
-    {:ok, _} = TicketRelations.create_link(first, second.id, "blocks", user)
+    {:ok, _link} = TicketRelations.create_link(first, second.id, "blocks", user)
 
     assert {:ok, %{nodes: nodes, edges: [edge]}} = TicketGraph.build_overview(company.id)
     assert edge["label"] == "依存"

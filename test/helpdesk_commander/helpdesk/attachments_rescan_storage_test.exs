@@ -100,10 +100,10 @@ defmodule HelpdeskCommander.Helpdesk.AttachmentsRescanStorageTest do
       {:ok, attachment} =
         Attachments.ingest(ticket, admin, upload("d#{index}.txt", "hello", "text/plain"))
 
-      {:ok, _} = Attachments.scan_attachment(attachment)
+      {:ok, _scanned} = Attachments.scan_attachment(attachment)
     end
 
-    [attachment | _] =
+    [attachment | _rest] =
       TicketAttachment
       |> Ash.read!(domain: Helpdesk, tenant: ticket.company_id)
       |> Enum.sort_by(& &1.id)
@@ -125,7 +125,7 @@ defmodule HelpdeskCommander.Helpdesk.AttachmentsRescanStorageTest do
     clean_dir = Path.join(Storage.root(), "clean")
     File.mkdir_p!(clean_dir)
     File.chmod!(clean_dir, 0o500)
-    on_exit(fn -> _ = File.chmod(clean_dir, 0o700) end)
+    on_exit(fn -> _result = File.chmod(clean_dir, 0o700) end)
 
     {:ok, attachment} = Attachments.ingest(ticket, admin, upload("e.txt", content, "text/plain"))
 

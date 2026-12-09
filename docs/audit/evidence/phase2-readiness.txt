@@ -1,0 +1,8 @@
+# Phase 2 readiness
+inline script in lib:
+none
+flash_group outside layouts.ex:
+none
+PageController/PageHTML files:
+ls: lib/helpdesk_commander_web/controllers/page_controller.ex: No such file or directory
+ls: lib/helpdesk_commander_web/controllers/page_html.ex: No such file or directory

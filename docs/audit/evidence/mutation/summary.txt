@@ -1,0 +1,5 @@
+checker: priv/ci/check_agent_conventions.exs
+checker_sha256: 6c5c8678f2e020fe7232e2a0673e1bcd048021107eed2ee57cef29ae25b20ce0
+rules: 12
+passed: 12
+failed: 0

@@ -1,0 +1,17 @@
+{
+  "blockers": [],
+  "checks": {
+    "baseline": "PASS",
+    "consistency": "PASS",
+    "consolidation": "PASS",
+    "enforcement": "PASS",
+    "evaluation": "NOT_APPLICABLE",
+    "final_quality": "PASS",
+    "inventory": "PASS",
+    "knowledge": "PASS",
+    "readiness": "PASS",
+    "review": "PASS",
+    "scope": "PASS"
+  },
+  "status": "PASS"
+}

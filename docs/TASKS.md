@@ -2,6 +2,7 @@
 
 未完了タスクは **Backlog.md**（`backlog/`）を正本とする。
 各タスクの目的・受け入れ条件・依存関係・進捗は CLI / Web UI から確認する。
+エージェント向けの実行手順は [AGENT_WORKFLOW.md](AGENT_WORKFLOW.md) を正本とする。
 
 ## 使い方
 

@@ -41,8 +41,8 @@ defmodule HelpdeskCommander.Attachments.HashRulesTest do
   end
 
   test "deny wins over allow across global and company scopes", %{company: company} do
-    assert {:ok, _} = HashRules.add(nil, @sha, :deny, "global deny")
-    assert {:ok, _} = HashRules.add(company.id, @sha, :allow, "company allow")
+    assert {:ok, _rule} = HashRules.add(nil, @sha, :deny, "global deny")
+    assert {:ok, _rule} = HashRules.add(company.id, @sha, :allow, "company allow")
 
     assert HashRules.decision(company.id, @sha) == :deny
     assert HashRules.decision(99, @sha) == :deny
@@ -50,7 +50,7 @@ defmodule HelpdeskCommander.Attachments.HashRulesTest do
   end
 
   test "company rules apply to that company only", %{company: company} do
-    assert {:ok, _} = HashRules.add(company.id, @sha, :allow, "trusted")
+    assert {:ok, _rule} = HashRules.add(company.id, @sha, :allow, "trusted")
 
     assert HashRules.decision(company.id, @sha) == :allow
     assert HashRules.decision(99, @sha) == nil

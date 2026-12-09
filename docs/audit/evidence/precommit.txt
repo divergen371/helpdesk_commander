@@ -1,0 +1,144 @@
+Checking 152 source files (this might take a while) ...
+
+Please report incorrect results: https://github.com/rrrene/credo/issues
+
+Analysis took 0.5 seconds (0.03s to load, 0.4s running 95 checks on 152 files)
+1569 mods/funs, found no issues.
+
+Use `mix credo explain` to explain issues, `mix credo --help` for options.
+Checking 103 source files (this might take a while) ...
+
+Please report incorrect results: https://github.com/rrrene/credo/issues
+
+Analysis took 0.1 seconds (0.02s to load, 0.1s running 16 checks on 103 files)
+578 mods/funs, found no issues.
+
+Use `mix credo explain` to explain issues, `mix credo --help` for options.
+agent conventions: ok (12 rules)
+Getting extensions in current project...
+Running setup for AshPostgres.DataLayer...
+Running ExUnit with seed: 843273, max_cases: 20
+
+........     warning: variable "ticket" is unused (if the variable is not meant to be used, prefix it with an underscore)
+     │
+ 595 │     test "allows the uploader to rescan", %{company: company, ticket: ticket} do
+     │                                                                       ~~~~~~
+     │
+     └─ test/helpdesk_commander/helpdesk/attachments_test.exs:595:71: HelpdeskCommander.Helpdesk.AttachmentsTest."test manual rescan (HC-18) allows the uploader to rescan"/1
+
+......................................................................................................................................................................................................................................................................................................................................................00:31:14.838 request_id=GO-fnW1wj1eY250AADwh [warning] [api_auth] :unauthenticated
+............00:31:15.508 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.560 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.586 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.620 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.651 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.....00:31:15.753 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.777 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:15.790 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.815 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.855 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:15.896 [warning] attachment scanner signatures are unknown; uploads are not blocked
+............00:31:16.017 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.029 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.042 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.056 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.065 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.............................................00:31:16.578 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.601 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.609 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.623 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.635 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.649 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.660 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.677 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.695 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.713 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.723 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.735 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.745 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.761 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.767 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.779 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.795 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.798 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.803 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.820 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.838 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.854 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.862 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.879 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.889 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.890 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.896 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.906 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.919 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.933 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:16.948 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.968 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.978 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:16.990 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.000 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.010 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.warning: Comparing values with `nil` will always return `false`. Use `is_nil/1` instead. In: `scan_engine == nil`
+  (helpdesk_commander 0.1.0) lib/helpdesk_commander/helpdesk/attachments.ex:315: HelpdeskCommander.Helpdesk.Attachments.clean_match?/4
+  (helpdesk_commander 0.1.0) lib/helpdesk_commander/helpdesk/attachments.ex:304: HelpdeskCommander.Helpdesk.Attachments.cache_hit?/1
+  (helpdesk_commander 0.1.0) lib/helpdesk_commander/helpdesk/attachments.ex:83: HelpdeskCommander.Helpdesk.Attachments.continue_after_reputation/6
+  test/helpdesk_commander/helpdesk/attachments_test.exs:300: HelpdeskCommander.Helpdesk.AttachmentsTest."test signature freshness and batch rescan (HC-22) rejects uploads when signatures are stale and enforcement is on"/1
+  (ex_unit 1.20.4) lib/ex_unit/runner.ex:533: ExUnit.Runner.exec_test/2
+  (stdlib 8.1.1) timer.erl:599: :timer.tc/2
+  (ex_unit 1.20.4) lib/ex_unit/runner.ex:455: anonymous fn/6 in ExUnit.Runner.spawn_test_monitor/4
+
+warning: Comparing values with `nil` will always return `false`. Use `is_nil/1` instead. In: `scan_version == nil`
+  (helpdesk_commander 0.1.0) lib/helpdesk_commander/helpdesk/attachments.ex:315: HelpdeskCommander.Helpdesk.Attachments.clean_match?/4
+  (helpdesk_commander 0.1.0) lib/helpdesk_commander/helpdesk/attachments.ex:304: HelpdeskCommander.Helpdesk.Attachments.cache_hit?/1
+  (helpdesk_commander 0.1.0) lib/helpdesk_commander/helpdesk/attachments.ex:83: HelpdeskCommander.Helpdesk.Attachments.continue_after_reputation/6
+  test/helpdesk_commander/helpdesk/attachments_test.exs:300: HelpdeskCommander.Helpdesk.AttachmentsTest."test signature freshness and batch rescan (HC-22) rejects uploads when signatures are stale and enforcement is on"/1
+  (ex_unit 1.20.4) lib/ex_unit/runner.ex:533: ExUnit.Runner.exec_test/2
+  (stdlib 8.1.1) timer.erl:599: :timer.tc/2
+  (ex_unit 1.20.4) lib/ex_unit/runner.ex:455: anonymous fn/6 in ExUnit.Runner.spawn_test_monitor/4
+
+.00:31:17.045 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.113 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.135 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.150 [warning] attachment scanner signatures are stale; uploads are not blocked
+.00:31:17.159 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.168 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.184 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.202 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.215 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.234 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.249 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.363 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.366 [warning] attachment_reputation error_fail_open %{reason: ":timeout", cached: false, sha256: "39c56aebe2fdcc40408f269d71225abc951e7fb2e154a2b0b41bdc371a128709", provider: "stub", company_id: 17881, verdict: :error}
+.00:31:17.387 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.406 [warning] attachment scanner signatures are unknown; uploads are not blocked
+..00:31:17.435 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.554 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.559 [warning] attachment_reputation error_fail_open %{reason: ":timeout", cached: false, sha256: "58c8fb9416299cd63ad8234b7357259976dde837b5d623f8745cc9d7822e8338", provider: "stub", company_id: 17886, verdict: :error}
+...00:31:17.582 [warning] attachment scanner signatures are stale; uploads are not blocked
+00:31:17.582 [warning] attachment scanner signatures are stale; uploads are not blocked
+........00:31:17.683 [info] attachment_hash_rules created %{action: "allow", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", company_id: 17892, note: "trusted"}
+..00:31:17.689 [info] attachment_hash_rules created %{action: "deny", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", company_id: nil, note: "global deny"}
+00:31:17.690 [info] attachment_hash_rules created %{action: "allow", sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", company_id: 17894, note: "company allow"}
+....00:31:17.712 [error] [reports.deliver_scheduled_report] :email_not_configured
+.00:31:17.730 request_id=GO-fnhm8yL9SNAUAAImi [error] [sso.callback] CSRF detected with param key "state"
+.........00:31:17.768 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.804 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.819 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.832 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.846 [error] [attachments.rescan_existing] :missing_storage
+.00:31:17.859 [warning] attachment scanner signatures are unknown; uploads are not blocked
+.00:31:17.893 [warning] attachment scanner signatures are unknown; uploads are not blocked
+00:31:17.895 [error] [attachments.create.promote] :eacces
+.00:31:17.900 [info] attachment_reputation company_setting_updated %{enabled: true, company_id: 17904}
+.00:31:18.009 [info] attachment_reputation disabled %{sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", company_id: 17905}
+..00:31:18.118 [info] attachment_reputation company_setting_updated %{enabled: true, company_id: 17907}
+00:31:18.123 [info] attachment_reputation lookup %{cached: false, sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", provider: "fake", company_id: 17907, verdict: :unknown, detail: nil}
+...00:31:18.135 [info] attachment_reputation company_setting_updated %{enabled: true, company_id: 17910}
+00:31:18.138 [warning] attachment_reputation error_fail_open %{reason: ":timeout", cached: true, sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", provider: "fake", company_id: 17910, verdict: :error}
+00:31:18.240 [warning] attachment_reputation error_fail_open %{reason: "{:circuit_open, :timeout}", cached: true, sha256: "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb", provider: "fake", company_id: 17910, verdict: :error}
+..00:31:18.354 [info] attachment_reputation disabled %{sha256: "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa", company_id: 17912}
+.
+Finished in 11.6 seconds (8.5s async, 3.0s sync)
+
+Result: 519 passed (13 properties, 506 tests)

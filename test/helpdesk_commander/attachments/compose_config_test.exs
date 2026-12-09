@@ -21,7 +21,7 @@ defmodule HelpdeskCommander.Attachments.ComposeConfigTest do
     pattern = ~r/^  #{Regex.escape(service_name)}:\n(?:(?:    .*|\s*)\n)*?    mem_limit:\s*(\S+)/m
 
     case Regex.run(pattern, content) do
-      [_, raw] ->
+      [_full, raw] ->
         parse_mem_mb!(raw)
 
       nil ->
@@ -31,7 +31,7 @@ defmodule HelpdeskCommander.Attachments.ComposeConfigTest do
 
   defp parse_mem_mb!(raw) do
     case Regex.run(~r/^(\d+)\s*([gm])b?$/i, String.trim(raw)) do
-      [_, num, unit] ->
+      [_full, num, unit] ->
         value = String.to_integer(num)
 
         case String.downcase(unit) do

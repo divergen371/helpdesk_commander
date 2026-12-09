@@ -1,0 +1,5 @@
+# Phase 6 review status
+third-party review: NOT PERFORMED
+reason: no reviewer was assigned; self-review only.
+ci remote run: NOT VERIFIED
+covered locally: mix precommit, clean-checkout conventions check
