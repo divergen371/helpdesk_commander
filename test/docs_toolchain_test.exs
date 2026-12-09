@@ -68,7 +68,10 @@ defmodule HelpdeskCommander.DocsToolchainTest do
   defp doc_paths do
     @live_docs
     |> Enum.map(&Path.join(@root, &1))
-    |> Enum.filter(&File.exists?/1)
+    |> Enum.map(fn path ->
+      assert File.exists?(path), "live doc が見つかりません: #{rel(path)}"
+      path
+    end)
   end
 
   defp read_tool_versions do
@@ -85,6 +88,5 @@ defmodule HelpdeskCommander.DocsToolchainTest do
     end)
   end
 
-  # `Elixir **1.20.4-otp-29**` / `Elixir 1.19.4` / `Elixir \`ref:v1.20.4\`` のような行を拾う
   defp rel(path), do: Path.relative_to(path, @root)
 end
