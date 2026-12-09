@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 6738,
+      "characters": 5828,
+      "lines": 106,
+      "path": "AGENTS.md",
+      "sha256": "af250cdb1a711f5267f9fd66796f84b5e0c60d2660e0159d579b0c1d1903de6d",
+      "status": "PASS"
+    },
+    {
+      "bytes": 4600,
+      "characters": 2810,
+      "lines": 122,
+      "path": "docs/AGENT_WORKFLOW.md",
+      "sha256": "8d851ebadd1dd9307084c770c70bd55ad030a2aff937111d33a5fa9944957062",
+      "status": "PASS"
+    },
+    {
+      "bytes": 7088,
+      "characters": 4566,
+      "lines": 120,
+      "path": "docs/QUALITY_GATES.md",
+      "sha256": "c6448ff4015823b91eee938974dde7333c9c1d44f4d539137e70052560a8bdea",
+      "status": "PASS"
+    },
+    {
+      "bytes": 1259,
+      "characters": 767,
+      "lines": 43,
+      "path": "docs/TASKS.md",
+      "sha256": "492d20154784e6fbfcd1384e5de1c68497782f4a5bd15b4ef7e5592c51cd448e",
+      "status": "PASS"
+    }
+  ],
+  "status": "PASS",
+  "totals": {
+    "bytes": 19685,
+    "characters": 13971,
+    "lines": 391
+  }
+}

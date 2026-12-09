@@ -1,0 +1,13 @@
+# Phase 4 consolidation evidence
+AGENTS.md before (52a8aaa):
+22346
+AGENTS.md after (9b8bdcc):
+6738
+usage-rules markers before:
+1
+usage-rules markers after:
+0
+mapping table rows after:
+12
+canonical agent workflow:
+a6fbb3d docs(agents): 検査へ移した規約を本文から外し手順を集約する

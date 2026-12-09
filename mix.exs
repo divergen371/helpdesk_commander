@@ -35,10 +35,10 @@ defmodule HelpdeskCommander.MixProject do
         "docs/ROADMAP.md",
         "docs/TASKS.md",
         "docs/IMPLEMENTATION_PLAN.md",
+        "docs/AGENT_WORKFLOW.md",
+        "docs/adr/0001-local-first-trunk-based-development.md",
         "docs/CODE_QUALITY.md",
         "docs/ELIXIR_UPGRADE.md",
-        "docs/DB_SCHEMA.md",
-        "docs/ERD.md",
         "docs/SEQUENCE.md",
         "docs/ERROR_HANDLING.md",
         "docs/CI_CD.md",
@@ -65,8 +65,6 @@ defmodule HelpdeskCommander.MixProject do
         ],
         "Architecture & Design": [
           ~r/docs\/DESIGN_.*/,
-          "docs/ERD.md",
-          "docs/DB_SCHEMA.md",
           "docs/SEQUENCE.md",
           "docs/REQUIREMENTS.md"
         ],
@@ -80,6 +78,10 @@ defmodule HelpdeskCommander.MixProject do
           "docs/TESTING.md",
           "docs/ERROR_HANDLING.md",
           "docs/BRANCH_STRATEGY.md"
+        ],
+        "Agent Workflow": [
+          "docs/AGENT_WORKFLOW.md",
+          "docs/adr/0001-local-first-trunk-based-development.md"
         ],
         Miscellaneous: [
           "docs/STATUS.md",

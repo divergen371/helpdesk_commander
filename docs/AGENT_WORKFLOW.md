@@ -101,8 +101,11 @@ brew install backlog-md   # 1.55.3 で動作確認
 - 新しい作業は、まず既存タスクを検索し、重複がなければ `backlog task create` で作る。
 - 受け入れ条件は「利用者から見て何が真になるか」で書く。実装手順は書かない。
 - 実装計画はタスク開始後に書く。作成時に speculative な計画を書かない。
+- 調査・評価だけのタスクは、実装用の既定 DoD（テスト・ドキュメント・回帰）を要求しない。
+  `backlog task create` に `--no-dod-defaults` を付け、調査結果を成果物として受け入れ条件に書く。
 - ステータスは CLI で変更する。`To Do` → `In Progress` → `Done`。
-- 完了時は `mix precommit` を通し、カバレッジ 80% 以上を維持する。
+- 完了時は `mix precommit` を通す。カバレッジの基準と判定は
+  [QUALITY_GATES.md](QUALITY_GATES.md) と `priv/ci/coverage_baseline.txt` を正本とする。
 - ユーザーが明示しない限り、コミット・push は行わない。
 - 日本語で報告する。ファイルパスは正確に示す。
 - 既存の `docs/` の役割を崩さない。作業履歴を `Walkthrough.md` に追記しない。

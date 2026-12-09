@@ -35,6 +35,8 @@ defmodule HelpdeskCommander.Helpdesk.TicketStatusFsmPropCheckTest do
 
       (result == :ok)
       |> when_fail(
+        # 失敗時に再現用の履歴を出すため、意図的に IO.inspect を使う
+        # credo:disable-for-next-line Credo.Check.Warning.IoInspect
         IO.inspect(
           %{cmds: cmds, history: history, state: state, result: result},
           label: "fsm_failure_details"
@@ -134,17 +136,17 @@ defmodule HelpdeskCommander.Helpdesk.TicketStatusFsmPropCheckTest do
   end
 
   def set_status_triage({ticket_id, user_id, _admin_id}), do: set_status(ticket_id, "triage", user_id)
-  def set_status_triage(_), do: {:error, :symbolic}
+  def set_status_triage(_ticket), do: {:error, :symbolic}
   def set_status_in_progress({ticket_id, user_id, _admin_id}), do: set_status(ticket_id, "in_progress", user_id)
-  def set_status_in_progress(_), do: {:error, :symbolic}
+  def set_status_in_progress(_ticket), do: {:error, :symbolic}
   def set_status_waiting({ticket_id, user_id, _admin_id}), do: set_status(ticket_id, "waiting", user_id)
-  def set_status_waiting(_), do: {:error, :symbolic}
+  def set_status_waiting(_ticket), do: {:error, :symbolic}
   def set_status_resolved({ticket_id, user_id, _admin_id}), do: set_status(ticket_id, "resolved", user_id)
-  def set_status_resolved(_), do: {:error, :symbolic}
+  def set_status_resolved(_ticket), do: {:error, :symbolic}
   def set_status_verified({ticket_id, _user_id, admin_id}), do: set_status(ticket_id, "verified", admin_id)
-  def set_status_verified(_), do: {:error, :symbolic}
+  def set_status_verified(_ticket), do: {:error, :symbolic}
   def set_status_closed({ticket_id, _user_id, admin_id}), do: set_status(ticket_id, "closed", admin_id)
-  def set_status_closed(_), do: {:error, :symbolic}
+  def set_status_closed(_ticket), do: {:error, :symbolic}
 
   def noop, do: :ok
 

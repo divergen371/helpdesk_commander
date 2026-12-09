@@ -18,7 +18,22 @@ defmodule Mix.Tasks.Precommit do
     Mix.Task.run("deps.unlock", ["--unused"])
     Mix.Task.run("format", [])
     Mix.Task.run("credo", credo_args)
+    Mix.Task.reenable("credo")
+    Mix.Task.run("credo", ["-C", "test", "--strict"])
+    run_agent_conventions()
     Mix.Task.run("test", test_args)
+  end
+
+  # 規約チェッカーは System.halt/1 で終了するため、同じ VM では実行せず
+  # サブプロセスとして呼ぶ（halt すると続く mix test に到達しないため）。
+  defp run_agent_conventions do
+    script = Path.join(File.cwd!(), "priv/ci/check_agent_conventions.exs")
+    {output, status} = System.cmd("elixir", [script], stderr_to_stdout: true, env: [])
+    IO.write(output)
+
+    if status != 0 do
+      Mix.raise("agent conventions check failed (#{script})")
+    end
   end
 
   defp split_all_flag(args) do

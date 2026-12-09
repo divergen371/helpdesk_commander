@@ -1,0 +1,16 @@
+# Phase 1 consistency evidence
+commits:
+17fc250 docs(agents): エージェント向け文書を実装と整合させる
+fc28fa2 feat(assets): テーマ初期化を外部バンドルへ移す
+26456bc refactor(web): 未使用の PageController scaffold を削除する
+aaeaf4e fix(docs): 未追跡の生成物を extras から外す
+
+17fc250 docs(agents): エージェント向け文書を実装と整合させる
+ AGENTS.md                                          | 10 ++-
+ README.md                                          |  2 +-
+ ...201\256\346\251\237\346\242\260\345\214\226.md" | 33 ++++++++++
+ ...231\343\202\213\357\274\210PR-1\357\274\211.md" | 77 ++++++++++++++++++++++
+ docs/AGENT_WORKFLOW.md                             |  3 +-
+ docs/STATUS.md                                     |  2 +
+ docs/UNDECIDED_ITEMS.md                            | 15 ++++-
+ 7 files changed, 132 insertions(+), 10 deletions(-)

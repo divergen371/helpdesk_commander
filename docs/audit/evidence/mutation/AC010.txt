@@ -1,0 +1,27 @@
+rule: AC010
+fixture: lib/x.html.heex
+checker_sha256: 6c5c8678f2e020fe7232e2a0673e1bcd048021107eed2ee57cef29ae25b20ce0
+--- real checker (expect exit 1 and [AC010]) ---
+exit: 1
+[AC010] Enum.each is not allowed in templates
+  /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC010/lib/x.html.heex:1
+  found: <%= Enum.each(@x, fn x -> x end) %>
+  fix: use <%= for item <- @collection do %>
+agent conventions: 1 violation(s)
+--- mutated checker, check_enum_each_in_templates disabled (expect exit 0) ---
+exit: 0
+agent conventions: ok (12 rules)
+     warning: function scan_template/3 is unused
+     │
+ 309 │   defp scan_template(root, glob, regex) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC010-mutated.exs:309:8: AgentConventions (module)
+
+     warning: function check_enum_each_in_templates/1 is unused
+     │
+ 176 │   defp check_enum_each_in_templates(root),
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC010-mutated.exs:176:8: AgentConventions (module)
+RESULT: PASS

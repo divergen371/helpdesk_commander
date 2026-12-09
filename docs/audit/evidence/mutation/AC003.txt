@@ -1,0 +1,20 @@
+rule: AC003
+fixture: lib/x.html.heex
+checker_sha256: 6c5c8678f2e020fe7232e2a0673e1bcd048021107eed2ee57cef29ae25b20ce0
+--- real checker (expect exit 1 and [AC003]) ---
+exit: 1
+[AC003] flash_group must be called only inside layouts.ex
+  /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC003/lib/x.html.heex:1
+  found: <Layouts.flash_group flash={@flash} />
+  fix: render <.flash_group> from HelpdeskCommanderWeb.Layouts and let <Layouts.app> include it
+agent conventions: 1 violation(s)
+--- mutated checker, check_flash_group disabled (expect exit 0) ---
+exit: 0
+agent conventions: ok (12 rules)
+     warning: function check_flash_group/1 is unused
+     │
+ 132 │   defp check_flash_group(root) do
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC003-mutated.exs:132:8: AgentConventions (module)
+RESULT: PASS

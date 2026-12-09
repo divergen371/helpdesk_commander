@@ -1,0 +1,9 @@
+{
+  "blockers": [],
+  "checks": {
+    "baseline": "PASS",
+    "inventory": "PASS",
+    "scope": "PASS"
+  },
+  "status": "PASS"
+}

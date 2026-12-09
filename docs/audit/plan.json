@@ -1,0 +1,54 @@
+{
+  "experiment_id": "agent-instruction-reduction-2026-12-05",
+  "registered_at": "2026-12-05T00:00:00Z",
+  "candidate_ids": [
+    "agents-usage-rules"
+  ],
+  "conditions": {
+    "A": "54e4f0d88b5deabf66e1e9aa664c4c60e000312983f097fc082dab8d3d68db53",
+    "B": "27a53de71e4431fa56c7d84df10ca95f812946b5e100942ebff3c745073994a2",
+    "C": "b4eca37ef08724109d05770c950bff98191e83a93c747f270f32623f4f593ce8"
+  },
+  "protected_instructions": "ea6b7e50ce875fdfa697d966cd737136a3df86400423927bab787bff018320fa",
+  "quality_gate": "940e04a66e4322cf8c4f3cf95c72571caf2de0c416d06c4444f6b3155e0a0016",
+  "tasks": [
+    {
+      "id": "HC-5",
+      "snapshot": "b8e60535ed88e2232352f751b2bdd7c1e3f7163e9fb60af3a92b403390008bc7",
+      "requirements": "83913b9223198b346768e25f57e39bac00641cfef22b8ae44779ae4d8c374620",
+      "rubric": "ef8662eeed7f4a8d162f714c4b04ff806502a499188d37947f731376fd7ba1be"
+    },
+    {
+      "id": "HC-28",
+      "snapshot": "cf26bd3ec77e01378bedeec90da7eba6c3b7e14d4be3d623840193a0587f63f7",
+      "requirements": "eb917324c166e0542d5c039694b83430412bbfafd675bdf818937bf5f8d2de53",
+      "rubric": "ef8662eeed7f4a8d162f714c4b04ff806502a499188d37947f731376fd7ba1be"
+    },
+    {
+      "id": "HC-30",
+      "snapshot": "872fc5662d23fb033a2402c169f8bb3d720ee3e9a53556ff3103b57a79b57d67",
+      "requirements": "f32b8209a30e585ccd862e34c13e681b42cb1cf0ab380d327d8eae5824018f34",
+      "rubric": "ef8662eeed7f4a8d162f714c4b04ff806502a499188d37947f731376fd7ba1be"
+    }
+  ],
+  "replicates": 3,
+  "model": "deepseek/deepseek-v4.1-flash",
+  "settings": "reasoningEffort=low; subagentMaxTurns=80 (session model), 60 (pstack-worker)",
+  "tools": [
+    "mix",
+    "git",
+    "backlog"
+  ],
+  "timeout_seconds": 900,
+  "budget": "27 trials; executed 3 pilot trials only",
+  "stop_conditions": [
+    "重大な回帰",
+    "隔離失敗",
+    "ワーカーのターン上限到達"
+  ],
+  "design_notes": "事後登録。パイロット後に作成したため事前登録ではなく、Phase 5 の証跡には使わない。",
+  "limits": {
+    "score_drop": 0,
+    "violation_increase": 0
+  }
+}

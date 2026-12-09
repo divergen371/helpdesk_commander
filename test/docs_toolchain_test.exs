@@ -83,7 +83,7 @@ defmodule HelpdeskCommander.DocsToolchainTest do
     |> Map.new(fn line ->
       case String.split(line, ~r/\s+/, parts: 2) do
         [tool, version] -> {tool, version}
-        _ -> {line, ""}
+        _other -> {line, ""}
       end
     end)
   end

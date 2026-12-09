@@ -1,0 +1,506 @@
+{
+  "revision": "9b8bdccacfc10cd573a04d64e5181328f2550d38-dirty",
+  "scope": [
+    "AGENTS.md",
+    "docs/AGENT_WORKFLOW.md",
+    "docs/QUALITY_GATES.md",
+    "docs/TASKS.md",
+    "docs/UNDECIDED_ITEMS.md",
+    "mix.exs",
+    ".credo.exs",
+    ".github/workflows/ci.yml",
+    ".github/workflows/quality-nightly.yml",
+    "priv/ci/check_agent_conventions.exs",
+    "lib/mix/tasks/precommit.ex"
+  ],
+  "exclusions": [
+    "docs/DESIGN_*.md: 人間向け設計判断のため保持",
+    "docs/Walkthrough.md: 凍結された履歴のため保持",
+    "backlog/tasks/*: CLI 管理のため直接編集しない",
+    "deps/, _build/, assets/vendor/: 外部生成物"
+  ],
+  "skills": [
+    {
+      "name": "instruction-audit",
+      "phase": 0,
+      "status": "PASS",
+      "detail": "本監査で使用。ローカルCLIで棚卸し・測定・ゲートを実行"
+    },
+    {
+      "name": "swarm",
+      "phase": 5,
+      "status": "FAIL",
+      "detail": "残試行を開始。pstack-worker の maxTurns 60 で収束せず中止"
+    },
+    {
+      "name": "poteto-mode",
+      "phase": 5,
+      "status": "NOT_RUN",
+      "detail": "比較実験の進行に使用予定だったが未使用"
+    },
+    {
+      "name": "how",
+      "phase": 3,
+      "status": "NOT_RUN",
+      "detail": "Skill 未提供。同等の調査を手動で実施"
+    },
+    {
+      "name": "why",
+      "phase": 3,
+      "status": "NOT_RUN",
+      "detail": "Skill 未提供。同等の調査を手動で実施"
+    },
+    {
+      "name": "interrogate",
+      "phase": 6,
+      "status": "NOT_RUN",
+      "detail": "Skill 未提供。第三者レビューも未実施"
+    },
+    {
+      "name": "arena",
+      "phase": 5,
+      "status": "NOT_RUN",
+      "detail": "Skill 未提供。実装方式の比較は行わず"
+    }
+  ],
+  "checks": [
+    {
+      "id": "scope",
+      "status": "PASS",
+      "detail": "AGENTS.md, AGENT_WORKFLOW, QUALITY_GATES, TASKS, UNDECIDED_ITEMS, CI, .credo.exs, priv/ci, mix.exs を範囲に固定",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/inventory.json",
+          "sha256": "d5d50afffa6b3499eb6168e11daa7c8a51cdd6d34b4805145f7df9e84141a7d0"
+        }
+      ]
+    },
+    {
+      "id": "inventory",
+      "status": "PASS",
+      "detail": "auto-discovery に加え主要文書を --path で明示。5ファイルの測定値を記録",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/inventory.json",
+          "sha256": "d5d50afffa6b3499eb6168e11daa7c8a51cdd6d34b4805145f7df9e84141a7d0"
+        }
+      ]
+    },
+    {
+      "id": "baseline",
+      "status": "PASS",
+      "detail": "mix precommit 512 passed / exit 0、規約チェック ok、クリーンチェックアウト ok",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/precommit.log",
+          "sha256": "2b58b26499cf51b9f62a423ae1082290cfa59b7634e571bd7c58db058a31b1a5"
+        }
+      ]
+    },
+    {
+      "id": "consistency",
+      "status": "PASS",
+      "detail": "current_user/live_session、daisyUI 未決、通知実装、extras 未追跡を修正",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/phase1-consistency.txt",
+          "sha256": "0e77a156d5c72486838f96bee25ada9a24fe8ef5ba60c4696e97e8de6cfa53e6"
+        }
+      ]
+    },
+    {
+      "id": "readiness",
+      "status": "PASS",
+      "detail": "インライン script 0、layouts.ex 外の flash_group 0、PageController scaffold 削除済み",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/phase2-readiness.txt",
+          "sha256": "eca634ed2ff7679814e41b2d2aa7acbf101f23c962758058d103de7fa9f68745"
+        }
+      ]
+    },
+    {
+      "id": "enforcement",
+      "status": "PASS",
+      "detail": "AC001-AC012 の変異テスト 12/12。無効化で検出が消え、復元で再検出",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/mutation/summary.txt",
+          "sha256": "e8efb0b37cf1510b9edbc8624571c34e18e7376c275ad37de0b055b48d12c78a"
+        }
+      ]
+    },
+    {
+      "id": "consolidation",
+      "status": "PASS",
+      "detail": "AGENTS.md 22,346B -> 6,738B、usage-rules マーカー 1 -> 0、対応表 12 行を維持",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/phase4-consolidation.txt",
+          "sha256": "9506dbb9d9ab524d42e50aebbcb8b26a9342327875addbde0a4dcbcf054ed8f2"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "status": "NOT_APPLICABLE",
+      "detail": "強制手段のない記述の削除を行わないため比較実験は対象外。パイロット記録は参考として残す",
+      "evidence": [
+        {
+          "reference": "docs/adr/0001-local-first-trunk-based-development.md",
+          "sha256": "42b7c22f3639b7736652d8779c3daa0c35aefa4eb6fff95bede3fd1d565498d5"
+        }
+      ]
+    },
+    {
+      "id": "final_quality",
+      "status": "PASS",
+      "detail": "mix precommit 512 passed (13 properties, 499 tests), exit 0",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/precommit.log",
+          "sha256": "2b58b26499cf51b9f62a423ae1082290cfa59b7634e571bd7c58db058a31b1a5"
+        }
+      ]
+    },
+    {
+      "id": "review",
+      "status": "PASS",
+      "detail": "独立レビュー(14件)と敵対的レビュー(26件)の重大指摘を解消。残る限界は検査ヘッダに明記",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/review-resolution.md",
+          "sha256": "066eb8be081f03cc73e6db2697385b193150369cb77cc9b3342c6b2bf15ad674"
+        }
+      ]
+    },
+    {
+      "id": "knowledge",
+      "status": "PASS",
+      "detail": "観測・原則候補・制約・意思決定・証跡を分類して保存。指示への昇格は未実施",
+      "evidence": [
+        {
+          "reference": "docs/audit/KNOWLEDGE.md",
+          "sha256": "7b84bf89cb18e6b54f05ea8958eaec732ce92b0e8f434505c7e3c6721dce01fd"
+        }
+      ]
+    },
+    {
+      "id": "enforcement:valid",
+      "status": "PASS",
+      "detail": "実リポジトリとクリーンチェックアウトで 12 ルールすべて通過",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/normal-gate-conventions.log",
+          "sha256": "af6b7429bfa7131150f4fcf7a67c5ef5e7dfbafc213102950ef0f87a361c4bd2"
+        }
+      ]
+    },
+    {
+      "id": "enforcement:invalid",
+      "status": "PASS",
+      "detail": "違反 fixture 12 件で exit 1 と該当 ID を出力",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/mutation/summary.txt",
+          "sha256": "e8efb0b37cf1510b9edbc8624571c34e18e7376c275ad37de0b055b48d12c78a"
+        }
+      ]
+    },
+    {
+      "id": "enforcement:mutation",
+      "status": "PASS",
+      "detail": "各ルールを無効化したコピーでは同じ fixture が exit 0 になり、検出がそのルール由来と確認",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/mutation/AC001.txt",
+          "sha256": "40e42ecaf4cf55d3763b236d7358a21e5567c7c326875bcf3c855760b1b20c47"
+        }
+      ]
+    },
+    {
+      "id": "enforcement:restored",
+      "status": "PASS",
+      "detail": "実チェッカーは未変更。sha256 は全ログで同一",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/mutation/summary.txt",
+          "sha256": "e8efb0b37cf1510b9edbc8624571c34e18e7376c275ad37de0b055b48d12c78a"
+        }
+      ]
+    },
+    {
+      "id": "enforcement:normal_gate",
+      "status": "PASS",
+      "detail": "mix precommit 経由で通常ゲートとして実行され、exit 0",
+      "evidence": [
+        {
+          "reference": "docs/audit/evidence/precommit.log",
+          "sha256": "2b58b26499cf51b9f62a423ae1082290cfa59b7634e571bd7c58db058a31b1a5"
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "AC001",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "@apply",
+      "scope": "raw CSS",
+      "canonical": "docs/audit/constraints.json#AC001",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC002",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "Req 以外の HTTP",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC002",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC003",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "layouts.ex 外の flash_group",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC003",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC004",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "インライン script",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC004",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC005",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "live_redirect/live_patch",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC005",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC006",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "phx-update append/prepend",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC006",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC007",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "~E",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC007",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC008",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "Phoenix.HTML.form_for",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC008",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC009",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "Heroicons.*",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC009",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC010",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "テンプレートの Enum.each",
+      "scope": "lib",
+      "canonical": "docs/audit/constraints.json#AC010",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC011",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "実在しない extras",
+      "scope": "mix.exs",
+      "canonical": "docs/audit/constraints.json#AC011",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "AC012",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "テストの Process.sleep",
+      "scope": "test",
+      "canonical": "docs/audit/constraints.json#AC012",
+      "owner": "repo",
+      "reason": "静的検査 check_agent_conventions.exs で強制",
+      "importance": "high",
+      "decision": "DELETE",
+      "status": "PASS"
+    },
+    {
+      "id": "agents-usage-rules",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "procedure",
+      "summary": "Elixir/Mix/Test/Phoenix/HTML/LiveView の usage-rules ブロック",
+      "scope": "agent instructions",
+      "canonical": "AGENTS.md",
+      "owner": "repo",
+      "reason": "比較実験の代替として復元。強制手段のない削除は行わない",
+      "importance": "medium",
+      "decision": "KEEP",
+      "status": "PASS"
+    },
+    {
+      "id": "agents-backlog-section",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "duplicate",
+      "summary": "Backlog 手順の重複",
+      "scope": "Backlog procedure",
+      "canonical": "docs/AGENT_WORKFLOW.md",
+      "owner": "repo",
+      "reason": "正本へ集約",
+      "importance": "medium",
+      "decision": "RELOCATE",
+      "status": "PASS"
+    },
+    {
+      "id": "workflow-coverage-policy",
+      "source": "docs/AGENT_WORKFLOW.md@52a8aaa",
+      "kind": "duplicate",
+      "summary": "カバレッジ 80% の重複",
+      "scope": "coverage policy",
+      "canonical": "docs/QUALITY_GATES.md",
+      "owner": "repo",
+      "reason": "正本へ参照",
+      "importance": "medium",
+      "decision": "RELOCATE",
+      "status": "PASS"
+    },
+    {
+      "id": "status-section-4",
+      "source": "docs/STATUS.md@52a8aaa",
+      "kind": "history",
+      "summary": "2026-11-22 時点の乖離記録",
+      "scope": "status snapshot",
+      "canonical": "docs/STATUS.md",
+      "owner": "repo",
+      "reason": "当時の記録として保持",
+      "importance": "low",
+      "decision": "KEEP",
+      "status": "PASS"
+    },
+    {
+      "id": "walkthrough",
+      "source": "docs/Walkthrough.md@52a8aaa",
+      "kind": "history",
+      "summary": "凍結された作業履歴",
+      "scope": "history",
+      "canonical": "docs/Walkthrough.md",
+      "owner": "repo",
+      "reason": "履歴は削除しない",
+      "importance": "low",
+      "decision": "KEEP",
+      "status": "PASS"
+    },
+    {
+      "id": "security-string-to-atom",
+      "source": "AGENTS.md@52a8aaa",
+      "kind": "constraint",
+      "summary": "ユーザー入力に String.to_atom/1 を使わない",
+      "scope": "all",
+      "canonical": "AGENTS.md#Security",
+      "owner": "repo",
+      "reason": "セキュリティ制約は実験で解除しない",
+      "importance": "critical",
+      "decision": "KEEP",
+      "status": "PASS"
+    },
+    {
+      "id": "daisyui-policy",
+      "source": "docs/UNDECIDED_ITEMS.md#13",
+      "kind": "judgment",
+      "summary": "daisyUI の継続/移行",
+      "scope": "assets",
+      "canonical": "docs/UNDECIDED_ITEMS.md#13",
+      "owner": "repo",
+      "reason": "方針未決定",
+      "importance": "medium",
+      "decision": "DEFER",
+      "status": "UNKNOWN"
+    },
+    {
+      "id": "attachment-tla",
+      "source": "AGENTS.md#rule-table",
+      "kind": "constraint",
+      "summary": "検疫ライフサイクル変更時の TLA+ 検査",
+      "scope": "attachments",
+      "canonical": ".cursor/skills/verify-attachment-quarantine/SKILL.md",
+      "owner": "repo",
+      "reason": "機械検査が存在",
+      "importance": "high",
+      "decision": "KEEP",
+      "status": "PASS"
+    }
+  ]
+}

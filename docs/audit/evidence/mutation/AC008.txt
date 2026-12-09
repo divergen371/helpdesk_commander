@@ -1,0 +1,20 @@
+rule: AC008
+fixture: lib/x.ex
+checker_sha256: 6c5c8678f2e020fe7232e2a0673e1bcd048021107eed2ee57cef29ae25b20ce0
+--- real checker (expect exit 1 and [AC008]) ---
+exit: 1
+[AC008] Phoenix.HTML.form_for is outdated
+  /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC008/lib/x.ex:2
+  found: def f(d), do: Phoenix.HTML.form_for(d, fn x -> x end)
+  fix: use Phoenix.Component.form/1 and inputs_for/1
+agent conventions: 1 violation(s)
+--- mutated checker, check_form_for disabled (expect exit 0) ---
+exit: 0
+agent conventions: ok (12 rules)
+     warning: function check_form_for/1 is unused
+     │
+ 172 │   defp check_form_for(root), do: scan(root, "lib/**/*.{ex,heex}", ~r/\bform_for\s*\(/)
+     │        ~
+     │
+     └─ /var/folders/r6/9wmw6_hn1nzcx1sg37vf_1jm0000gn/T/tmpnbsab5s0/AC008-mutated.exs:172:8: AgentConventions (module)
+RESULT: PASS

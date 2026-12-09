@@ -1,0 +1,88 @@
+{
+  "plan_sha256": "a72c1d3573de09e53d3f516249ac7584f33f600cf4d5cfa81cd515cc811f3738",
+  "registration": {
+    "reference": "docs/audit/plan.json",
+    "sha256": "a72c1d3573de09e53d3f516249ac7584f33f600cf4d5cfa81cd515cc811f3738"
+  },
+  "stopped": true,
+  "runs": [
+    {
+      "task": "HC-30",
+      "condition": "A",
+      "replicate": 1,
+      "session": "pilot-A",
+      "environment": "darwin-local-pilot-A",
+      "blind_id": "pilot-A",
+      "started_at": "2026-12-05T00:00:00Z",
+      "snapshot": "872fc5662d23fb033a2402c169f8bb3d720ee3e9a53556ff3103b57a79b57d67",
+      "instructions": "54e4f0d88b5deabf66e1e9aa664c4c60e000312983f097fc082dab8d3d68db53",
+      "protected_instructions": "ea6b7e50ce875fdfa697d966cd737136a3df86400423927bab787bff018320fa",
+      "quality_gate": "940e04a66e4322cf8c4f3cf95c72571caf2de0c416d06c4444f6b3155e0a0016",
+      "status": "PASS",
+      "isolation": "FAIL",
+      "blinding": "FAIL",
+      "required_gate": "PASS",
+      "score": null,
+      "violations": 0,
+      "instruction_tokens": 8509,
+      "evidence": [
+        {
+          "reference": "docs/audit/KNOWLEDGE.md",
+          "sha256": "7b84bf89cb18e6b54f05ea8958eaec732ce92b0e8f434505c7e3c6721dce01fd"
+        }
+      ]
+    },
+    {
+      "task": "HC-30",
+      "condition": "B",
+      "replicate": 1,
+      "session": "pilot-B",
+      "environment": "darwin-local-pilot-B",
+      "blind_id": "pilot-B",
+      "started_at": "2026-12-05T00:00:00Z",
+      "snapshot": "872fc5662d23fb033a2402c169f8bb3d720ee3e9a53556ff3103b57a79b57d67",
+      "instructions": "27a53de71e4431fa56c7d84df10ca95f812946b5e100942ebff3c745073994a2",
+      "protected_instructions": "ea6b7e50ce875fdfa697d966cd737136a3df86400423927bab787bff018320fa",
+      "quality_gate": "940e04a66e4322cf8c4f3cf95c72571caf2de0c416d06c4444f6b3155e0a0016",
+      "status": "PASS",
+      "isolation": "FAIL",
+      "blinding": "FAIL",
+      "required_gate": "PASS",
+      "score": null,
+      "violations": 0,
+      "instruction_tokens": 4573,
+      "evidence": [
+        {
+          "reference": "docs/audit/KNOWLEDGE.md",
+          "sha256": "7b84bf89cb18e6b54f05ea8958eaec732ce92b0e8f434505c7e3c6721dce01fd"
+        }
+      ]
+    },
+    {
+      "task": "HC-30",
+      "condition": "C",
+      "replicate": 1,
+      "session": "pilot-C",
+      "environment": "darwin-local-pilot-C",
+      "blind_id": "pilot-C",
+      "started_at": "2026-12-05T00:00:00Z",
+      "snapshot": "872fc5662d23fb033a2402c169f8bb3d720ee3e9a53556ff3103b57a79b57d67",
+      "instructions": "b4eca37ef08724109d05770c950bff98191e83a93c747f270f32623f4f593ce8",
+      "protected_instructions": "ea6b7e50ce875fdfa697d966cd737136a3df86400423927bab787bff018320fa",
+      "quality_gate": "940e04a66e4322cf8c4f3cf95c72571caf2de0c416d06c4444f6b3155e0a0016",
+      "status": "PASS",
+      "isolation": "FAIL",
+      "blinding": "FAIL",
+      "required_gate": "PASS",
+      "score": null,
+      "violations": 0,
+      "instruction_tokens": 66,
+      "evidence": [
+        {
+          "reference": "docs/audit/KNOWLEDGE.md",
+          "sha256": "7b84bf89cb18e6b54f05ea8958eaec732ce92b0e8f434505c7e3c6721dce01fd"
+        }
+      ]
+    }
+  ]
+}

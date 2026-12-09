@@ -1,0 +1,10 @@
+{
+  "blockers": [],
+  "checks": {
+    "baseline": "PASS",
+    "consistency": "PASS",
+    "inventory": "PASS",
+    "scope": "PASS"
+  },
+  "status": "PASS"
+}

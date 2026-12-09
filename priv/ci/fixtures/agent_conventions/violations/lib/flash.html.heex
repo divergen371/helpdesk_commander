@@ -1,0 +1,7 @@
+<Layouts.flash_group flash={@flash} />
+
+<div phx-update="append"></div>
+
+<script>console.log("inline")</script>
+
+<%= Enum.each(@items, fn item -> %>{item}<% end) %>

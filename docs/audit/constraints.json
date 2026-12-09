@@ -1,0 +1,293 @@
+{
+  "revision": "9b8bdccacfc10cd573a04d64e5181328f2550d38-dirty",
+  "constraints": [
+    {
+      "id": "AC001",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "@apply",
+      "scope": "raw CSS",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC001",
+          "kind": "detect",
+          "scope": "raw CSS",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC002",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "Req 以外の HTTP",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC002",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC003",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "layouts.ex 外の flash_group",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC003",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC004",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "インライン script",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC004",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC005",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "live_redirect/live_patch",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC005",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC006",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "phx-update append/prepend",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC006",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC007",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "~E",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC007",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC008",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "Phoenix.HTML.form_for",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC008",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC009",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "Heroicons.*",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC009",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC010",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "テンプレートの Enum.each",
+      "scope": "lib",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC010",
+          "kind": "detect",
+          "scope": "lib",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC011",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "実在しない extras",
+      "scope": "mix.exs",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC011",
+          "kind": "detect",
+          "scope": "mix.exs",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    },
+    {
+      "id": "AC012",
+      "source": "AGENTS.md@52a8aaa",
+      "rule": "テストの Process.sleep",
+      "scope": "test",
+      "critical": false,
+      "decision": "PROPOSE_REMOVE",
+      "mechanisms": [
+        {
+          "id": "check_agent_conventions:AC012",
+          "kind": "detect",
+          "scope": "test",
+          "limits": "行単位。コメント・文字列・ヒアドキュメントは除外。sigil 内は対象外",
+          "checks": {
+            "valid": "enforcement:valid",
+            "invalid": "enforcement:invalid",
+            "mutation": "enforcement:mutation",
+            "restored": "enforcement:restored",
+            "normal_gate": "enforcement:normal_gate"
+          }
+        }
+      ],
+      "exceptions": []
+    }
+  ]
+}
