@@ -1,5 +1,5 @@
 {
-  "revision": "9b8bdccacfc10cd573a04d64e5181328f2550d38-dirty",
+  "revision": "e1ed2945be17604407dfbe5be89b043eb201ca47-dirty",
   "scope": [
     "AGENTS.md",
     "docs/AGENT_WORKFLOW.md",
@@ -71,7 +71,7 @@
       "evidence": [
         {
           "reference": "docs/audit/evidence/inventory.json",
-          "sha256": "d5d50afffa6b3499eb6168e11daa7c8a51cdd6d34b4805145f7df9e84141a7d0"
+          "sha256": "8a807718b8b0551a7b017ab70dcb44bb413a80dec991a8874fa27efa9bc57443"
         }
       ]
     },
@@ -82,7 +82,7 @@
       "evidence": [
         {
           "reference": "docs/audit/evidence/inventory.json",
-          "sha256": "d5d50afffa6b3499eb6168e11daa7c8a51cdd6d34b4805145f7df9e84141a7d0"
+          "sha256": "8a807718b8b0551a7b017ab70dcb44bb413a80dec991a8874fa27efa9bc57443"
         }
       ]
     },
@@ -92,8 +92,8 @@
       "detail": "mix precommit 512 passed / exit 0、規約チェック ok、クリーンチェックアウト ok",
       "evidence": [
         {
-          "reference": "docs/audit/evidence/precommit.log",
-          "sha256": "2b58b26499cf51b9f62a423ae1082290cfa59b7634e571bd7c58db058a31b1a5"
+          "reference": "docs/audit/evidence/precommit.txt",
+          "sha256": "8f756153d7196113b67b7895ad19daffcf5c421f77f9210dfc60bd167f6dc062"
         }
       ]
     },
@@ -158,8 +158,8 @@
       "detail": "mix precommit 512 passed (13 properties, 499 tests), exit 0",
       "evidence": [
         {
-          "reference": "docs/audit/evidence/precommit.log",
-          "sha256": "2b58b26499cf51b9f62a423ae1082290cfa59b7634e571bd7c58db058a31b1a5"
+          "reference": "docs/audit/evidence/precommit.txt",
+          "sha256": "8f756153d7196113b67b7895ad19daffcf5c421f77f9210dfc60bd167f6dc062"
         }
       ]
     },
@@ -191,7 +191,7 @@
       "detail": "実リポジトリとクリーンチェックアウトで 12 ルールすべて通過",
       "evidence": [
         {
-          "reference": "docs/audit/evidence/normal-gate-conventions.log",
+          "reference": "docs/audit/evidence/normal-gate-conventions.txt",
           "sha256": "af6b7429bfa7131150f4fcf7a67c5ef5e7dfbafc213102950ef0f87a361c4bd2"
         }
       ]
@@ -235,8 +235,8 @@
       "detail": "mix precommit 経由で通常ゲートとして実行され、exit 0",
       "evidence": [
         {
-          "reference": "docs/audit/evidence/precommit.log",
-          "sha256": "2b58b26499cf51b9f62a423ae1082290cfa59b7634e571bd7c58db058a31b1a5"
+          "reference": "docs/audit/evidence/precommit.txt",
+          "sha256": "8f756153d7196113b67b7895ad19daffcf5c421f77f9210dfc60bd167f6dc062"
         }
       ]
     }
@@ -244,7 +244,7 @@
   "items": [
     {
       "id": "AC001",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "@apply",
       "scope": "raw CSS",
@@ -257,7 +257,7 @@
     },
     {
       "id": "AC002",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "Req 以外の HTTP",
       "scope": "lib",
@@ -270,7 +270,7 @@
     },
     {
       "id": "AC003",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "layouts.ex 外の flash_group",
       "scope": "lib",
@@ -283,7 +283,7 @@
     },
     {
       "id": "AC004",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "インライン script",
       "scope": "lib",
@@ -296,7 +296,7 @@
     },
     {
       "id": "AC005",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "live_redirect/live_patch",
       "scope": "lib",
@@ -309,7 +309,7 @@
     },
     {
       "id": "AC006",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "phx-update append/prepend",
       "scope": "lib",
@@ -322,7 +322,7 @@
     },
     {
       "id": "AC007",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "~E",
       "scope": "lib",
@@ -335,7 +335,7 @@
     },
     {
       "id": "AC008",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "Phoenix.HTML.form_for",
       "scope": "lib",
@@ -348,7 +348,7 @@
     },
     {
       "id": "AC009",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "Heroicons.*",
       "scope": "lib",
@@ -361,7 +361,7 @@
     },
     {
       "id": "AC010",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "テンプレートの Enum.each",
       "scope": "lib",
@@ -374,7 +374,7 @@
     },
     {
       "id": "AC011",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "実在しない extras",
       "scope": "mix.exs",
@@ -387,7 +387,7 @@
     },
     {
       "id": "AC012",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "テストの Process.sleep",
       "scope": "test",
@@ -400,7 +400,7 @@
     },
     {
       "id": "agents-usage-rules",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "procedure",
       "summary": "Elixir/Mix/Test/Phoenix/HTML/LiveView の usage-rules ブロック",
       "scope": "agent instructions",
@@ -413,7 +413,7 @@
     },
     {
       "id": "agents-backlog-section",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "duplicate",
       "summary": "Backlog 手順の重複",
       "scope": "Backlog procedure",
@@ -426,7 +426,7 @@
     },
     {
       "id": "workflow-coverage-policy",
-      "source": "docs/AGENT_WORKFLOW.md@52a8aaa",
+      "source": "docs/AGENT_WORKFLOW.md",
       "kind": "duplicate",
       "summary": "カバレッジ 80% の重複",
       "scope": "coverage policy",
@@ -439,7 +439,7 @@
     },
     {
       "id": "status-section-4",
-      "source": "docs/STATUS.md@52a8aaa",
+      "source": "docs/STATUS.md",
       "kind": "history",
       "summary": "2026-11-22 時点の乖離記録",
       "scope": "status snapshot",
@@ -452,7 +452,7 @@
     },
     {
       "id": "walkthrough",
-      "source": "docs/Walkthrough.md@52a8aaa",
+      "source": "docs/Walkthrough.md",
       "kind": "history",
       "summary": "凍結された作業履歴",
       "scope": "history",
@@ -465,7 +465,7 @@
     },
     {
       "id": "security-string-to-atom",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "kind": "constraint",
       "summary": "ユーザー入力に String.to_atom/1 を使わない",
       "scope": "all",

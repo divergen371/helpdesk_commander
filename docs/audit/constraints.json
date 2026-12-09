@@ -1,9 +1,9 @@
 {
-  "revision": "9b8bdccacfc10cd573a04d64e5181328f2550d38-dirty",
+  "revision": "e1ed2945be17604407dfbe5be89b043eb201ca47-dirty",
   "constraints": [
     {
       "id": "AC001",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "@apply",
       "scope": "raw CSS",
       "critical": false,
@@ -27,7 +27,7 @@
     },
     {
       "id": "AC002",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "Req 以外の HTTP",
       "scope": "lib",
       "critical": false,
@@ -51,7 +51,7 @@
     },
     {
       "id": "AC003",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "layouts.ex 外の flash_group",
       "scope": "lib",
       "critical": false,
@@ -75,7 +75,7 @@
     },
     {
       "id": "AC004",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "インライン script",
       "scope": "lib",
       "critical": false,
@@ -99,7 +99,7 @@
     },
     {
       "id": "AC005",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "live_redirect/live_patch",
       "scope": "lib",
       "critical": false,
@@ -123,7 +123,7 @@
     },
     {
       "id": "AC006",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "phx-update append/prepend",
       "scope": "lib",
       "critical": false,
@@ -147,7 +147,7 @@
     },
     {
       "id": "AC007",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "~E",
       "scope": "lib",
       "critical": false,
@@ -171,7 +171,7 @@
     },
     {
       "id": "AC008",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "Phoenix.HTML.form_for",
       "scope": "lib",
       "critical": false,
@@ -195,7 +195,7 @@
     },
     {
       "id": "AC009",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "Heroicons.*",
       "scope": "lib",
       "critical": false,
@@ -219,7 +219,7 @@
     },
     {
       "id": "AC010",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "テンプレートの Enum.each",
       "scope": "lib",
       "critical": false,
@@ -243,7 +243,7 @@
     },
     {
       "id": "AC011",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "実在しない extras",
       "scope": "mix.exs",
       "critical": false,
@@ -267,7 +267,7 @@
     },
     {
       "id": "AC012",
-      "source": "AGENTS.md@52a8aaa",
+      "source": "AGENTS.md",
       "rule": "テストの Process.sleep",
       "scope": "test",
       "critical": false,

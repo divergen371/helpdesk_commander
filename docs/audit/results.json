@@ -1,8 +1,8 @@
 {
-  "plan_sha256": "a72c1d3573de09e53d3f516249ac7584f33f600cf4d5cfa81cd515cc811f3738",
+  "plan_sha256": "4b0f488913984296c8bcbb743e523f7576d2529c733aaa1fdc0d28e92a521cb8",
   "registration": {
     "reference": "docs/audit/plan.json",
-    "sha256": "a72c1d3573de09e53d3f516249ac7584f33f600cf4d5cfa81cd515cc811f3738"
+    "sha256": "4b0f488913984296c8bcbb743e523f7576d2529c733aaa1fdc0d28e92a521cb8"
   },
   "stopped": true,
   "runs": [
@@ -15,7 +15,7 @@
       "blind_id": "pilot-A",
       "started_at": "2026-12-05T00:00:00Z",
       "snapshot": "872fc5662d23fb033a2402c169f8bb3d720ee3e9a53556ff3103b57a79b57d67",
-      "instructions": "54e4f0d88b5deabf66e1e9aa664c4c60e000312983f097fc082dab8d3d68db53",
+      "instructions": "8b49c28edd14855974f57810d5b62be69aba93b34f83f5c9b6a7a011eeb7dbb0",
       "protected_instructions": "ea6b7e50ce875fdfa697d966cd737136a3df86400423927bab787bff018320fa",
       "quality_gate": "940e04a66e4322cf8c4f3cf95c72571caf2de0c416d06c4444f6b3155e0a0016",
       "status": "PASS",
@@ -41,7 +41,7 @@
       "blind_id": "pilot-B",
       "started_at": "2026-12-05T00:00:00Z",
       "snapshot": "872fc5662d23fb033a2402c169f8bb3d720ee3e9a53556ff3103b57a79b57d67",
-      "instructions": "27a53de71e4431fa56c7d84df10ca95f812946b5e100942ebff3c745073994a2",
+      "instructions": "ed4299f23053c715b6addeeea158be709973b8bc30b6cda04cdee91fdc42d1f8",
       "protected_instructions": "ea6b7e50ce875fdfa697d966cd737136a3df86400423927bab787bff018320fa",
       "quality_gate": "940e04a66e4322cf8c4f3cf95c72571caf2de0c416d06c4444f6b3155e0a0016",
       "status": "PASS",

@@ -6,28 +6,31 @@
   - 現行 CI: `.github/workflows/ci.yml`（coverage, precommit, dialyzer, assets, audit,
     mutation, detection-corpus, summary）、`quality-nightly.yml`、`security-audit.yml`、
     `pullfrog.yml`（手動実行のみ）
-  - ローカル入口: `mix precommit`。`mix verify` は PR #18 のブランチにのみ存在
-  - リモート: default branch `main`、**branch protection なし**、squash/merge/rebase すべて許可、
-    merge queue なし、CODEOWNERS と PR テンプレートなし、deploy ジョブなし
-  - 未統合: PR #19（`fix/attachment-rescan-storage`、main より 17 コミット）、
-    PR #18（`chore/correct-repeat-mistakes`）、ローカルの `prototype/ticket-detail-liveview`
+  - ローカル入口: `mix verify`（`quality` + `sobelow` + `npm audit` + `deps.audit` + `check_audit`）
+  - リモート: default branch `main`。`protect-main` ルールセットが有効で、
+    `pullfrog` / `pullfrog-approval` / `Quality gate summary` を必須にする。
+    merge queue と CODEOWNERS はなく、deploy ジョブもない
+  - 統合状況: PR #18（verify / up_to_date）と PR #19（添付修正）は main に統合済み。
+    監査（PR #21）と Trunk 運用は分割して統合中。`prototype/ticket-detail-liveview` は未使用
 
 ## 決定と理由
 
 段階導入とし、今回は **段階 1〜3 を到達目標**、段階 4〜5 を部分、段階 6 は対象外とする。
 既存 CI と PR 運用があるため「新規導入」ではなく「移行」として並走させる。
 
-1. **段階 1（最小検証）**: PR #18 を先に統合し、`mix verify` を唯一のローカル検証入口にする。
-   現行 `mix precommit` は成功・失敗を再現できるため、この段階は既に満たしている。
+1. **段階 1（最小検証）**: PR #18 を main に統合し、`mix verify` を唯一のローカル検証入口にした。
+   PR #18 の `verify` は `preferred_envs` を欠き dev で test を起動していたため、統合時に補った。
 2. **段階 2（作業分離）**: タスクごとに `../helpdesk_commander-worktrees/<task>` を使い、
    ブランチは短命化する（目安 2 日 / 10 コミット）。長命の `fix/` ブランチを常態にしない。
 3. **段階 3（統合制御）**: 統合前に「基点が `origin/main` の最新か」「候補 SHA は何か」
    「`mix verify` が成功したか」を確認するローカル入口を用意し、失敗・未実行・基点ずれで止める。
 4. **段階 4（レビューと形式検証）**: 添付検疫・認証・CI/規約チェッカーを触る変更は独立レビュー必須。
    形式検証は既存の TLA+（添付ライフサイクル）に限定する。
-5. **段階 5（証跡と権限）**: 証跡は CI artifact と `docs/audit/` に置く。ただし `main` が無保護で
-   同一権限の書き込みを防げないため、**独立した強制ではなく自己申告**として扱う。
-6. **段階 6（公開と独立検証）**: deploy と保護設定が無いため到達しない。push は操作ごとに承認。
+5. **段階 5（証跡と権限）**: 証跡は CI artifact と `docs/audit/` に置く。`protect-main` は
+   Pullfrog の承認を必須にするが、証跡の差し替えを独立に検知する仕組みではないため、
+   `docs/audit/` の記録は自己申告として扱う。
+6. **段階 6（公開と独立検証）**: 保護ルールセットと Pullfrog 承認は利用できる。deploy と
+   独立した証跡保管は無いため、公開は push の承認に留める。
 
 ## 採用しなかった案と理由
 

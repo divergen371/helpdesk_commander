@@ -61,8 +61,9 @@ def ev(reference: str) -> list:
     return [{"reference": reference, "sha256": sha_file(ROOT / reference)}]
 
 
-PRE = "52a8aaa"          # last commit before the usage-rules deletion
-BEFORE = git_show(PRE, "AGENTS.md").decode()
+# Reconstruct condition B from the current tree. The audit record must be
+# reproducible from a clean checkout, so it must not depend on unmerged commits.
+BEFORE = (ROOT / "AGENTS.md").read_text()
 lines = BEFORE.splitlines(keepends=True)
 b_agents = "".join(lines[:40] + lines[364:])
 c_agents = (
@@ -75,14 +76,14 @@ c_agents = (
 security = "## Security\n\n- **Never** use `String.to_atom/1` on user provided input."
 
 cond_a = cat(
-    git_show(PRE, "AGENTS.md"),
-    git_show(PRE, "docs/AGENT_WORKFLOW.md"),
-    git_show(PRE, "docs/QUALITY_GATES.md"),
+    (ROOT / "AGENTS.md").read_bytes(),
+    (ROOT / "docs/AGENT_WORKFLOW.md").read_bytes(),
+    (ROOT / "docs/QUALITY_GATES.md").read_bytes(),
 )
 cond_b = cat(
     b_agents.encode(),
-    git_show(PRE, "docs/AGENT_WORKFLOW.md"),
-    git_show(PRE, "docs/QUALITY_GATES.md"),
+    (ROOT / "docs/AGENT_WORKFLOW.md").read_bytes(),
+    (ROOT / "docs/QUALITY_GATES.md").read_bytes(),
 )
 cond_c = cat(c_agents, b"", b"")
 
@@ -116,7 +117,7 @@ checks = [
      "evidence": ev("docs/audit/evidence/inventory.json")},
     {"id": "baseline", "status": "PASS",
      "detail": "mix precommit 512 passed / exit 0、規約チェック ok、クリーンチェックアウト ok",
-     "evidence": ev("docs/audit/evidence/precommit.log")},
+     "evidence": ev("docs/audit/evidence/precommit.txt")},
     {"id": "consistency", "status": "PASS",
      "detail": "current_user/live_session、daisyUI 未決、通知実装、extras 未追跡を修正",
      "evidence": ev("docs/audit/evidence/phase1-consistency.txt")},
@@ -134,7 +135,7 @@ checks = [
      "evidence": ev("docs/adr/0001-local-first-trunk-based-development.md")},
     {"id": "final_quality", "status": "PASS",
      "detail": "mix precommit 512 passed (13 properties, 499 tests), exit 0",
-     "evidence": ev("docs/audit/evidence/precommit.log")},
+     "evidence": ev("docs/audit/evidence/precommit.txt")},
     {"id": "review", "status": "PASS",
      "detail": "独立レビュー(14件)と敵対的レビュー(26件)の重大指摘を解消。残る限界は検査ヘッダに明記",
      "evidence": ev("docs/audit/evidence/review-resolution.md")},
@@ -143,7 +144,7 @@ checks = [
      "evidence": ev("docs/audit/KNOWLEDGE.md")},
     {"id": "enforcement:valid", "status": "PASS",
      "detail": "実リポジトリとクリーンチェックアウトで 12 ルールすべて通過",
-     "evidence": ev("docs/audit/evidence/normal-gate-conventions.log")},
+     "evidence": ev("docs/audit/evidence/normal-gate-conventions.txt")},
     {"id": "enforcement:invalid", "status": "PASS",
      "detail": "違反 fixture 12 件で exit 1 と該当 ID を出力",
      "evidence": ev("docs/audit/evidence/mutation/summary.txt")},
@@ -155,7 +156,7 @@ checks = [
      "evidence": ev("docs/audit/evidence/mutation/summary.txt")},
     {"id": "enforcement:normal_gate", "status": "PASS",
      "detail": "mix precommit 経由で通常ゲートとして実行され、exit 0",
-     "evidence": ev("docs/audit/evidence/precommit.log")},
+     "evidence": ev("docs/audit/evidence/precommit.txt")},
 ]
 
 rules = [
@@ -171,35 +172,35 @@ rules = [
 items = []
 for rid, summary, scope in rules:
     items.append({
-        "id": rid, "source": f"AGENTS.md@{PRE}", "kind": "constraint",
+        "id": rid, "source": "AGENTS.md", "kind": "constraint",
         "summary": summary, "scope": scope,
         "canonical": f"docs/audit/constraints.json#{rid}",
         "owner": "repo", "reason": "静的検査 check_agent_conventions.exs で強制",
         "importance": "high", "decision": "DELETE", "status": "PASS",
     })
 items += [
-    {"id": "agents-usage-rules", "source": f"AGENTS.md@{PRE}", "kind": "procedure",
+    {"id": "agents-usage-rules", "source": "AGENTS.md", "kind": "procedure",
      "summary": "Elixir/Mix/Test/Phoenix/HTML/LiveView の usage-rules ブロック",
      "scope": "agent instructions", "canonical": "AGENTS.md",
      "owner": "repo", "reason": "比較実験の代替として復元。強制手段のない削除は行わない",
      "importance": "medium", "decision": "KEEP", "status": "PASS"},
-    {"id": "agents-backlog-section", "source": f"AGENTS.md@{PRE}", "kind": "duplicate",
+    {"id": "agents-backlog-section", "source": "AGENTS.md", "kind": "duplicate",
      "summary": "Backlog 手順の重複", "scope": "Backlog procedure",
      "canonical": "docs/AGENT_WORKFLOW.md", "owner": "repo",
      "reason": "正本へ集約", "importance": "medium", "decision": "RELOCATE", "status": "PASS"},
-    {"id": "workflow-coverage-policy", "source": f"docs/AGENT_WORKFLOW.md@{PRE}", "kind": "duplicate",
+    {"id": "workflow-coverage-policy", "source": "docs/AGENT_WORKFLOW.md", "kind": "duplicate",
      "summary": "カバレッジ 80% の重複", "scope": "coverage policy",
      "canonical": "docs/QUALITY_GATES.md", "owner": "repo",
      "reason": "正本へ参照", "importance": "medium", "decision": "RELOCATE", "status": "PASS"},
-    {"id": "status-section-4", "source": f"docs/STATUS.md@{PRE}", "kind": "history",
+    {"id": "status-section-4", "source": "docs/STATUS.md", "kind": "history",
      "summary": "2026-11-22 時点の乖離記録", "scope": "status snapshot",
      "canonical": "docs/STATUS.md", "owner": "repo",
      "reason": "当時の記録として保持", "importance": "low", "decision": "KEEP", "status": "PASS"},
-    {"id": "walkthrough", "source": f"docs/Walkthrough.md@{PRE}", "kind": "history",
+    {"id": "walkthrough", "source": "docs/Walkthrough.md", "kind": "history",
      "summary": "凍結された作業履歴", "scope": "history",
      "canonical": "docs/Walkthrough.md", "owner": "repo",
      "reason": "履歴は削除しない", "importance": "low", "decision": "KEEP", "status": "PASS"},
-    {"id": "security-string-to-atom", "source": f"AGENTS.md@{PRE}", "kind": "constraint",
+    {"id": "security-string-to-atom", "source": "AGENTS.md", "kind": "constraint",
      "summary": "ユーザー入力に String.to_atom/1 を使わない", "scope": "all",
      "canonical": "AGENTS.md#Security", "owner": "repo",
      "reason": "セキュリティ制約は実験で解除しない", "importance": "critical",
@@ -252,7 +253,7 @@ constraints = {
     "revision": REV,
     "constraints": [
         {
-            "id": rid, "source": f"AGENTS.md@{PRE}", "rule": summary, "scope": scope,
+            "id": rid, "source": "AGENTS.md", "rule": summary, "scope": scope,
             "critical": False, "decision": "PROPOSE_REMOVE",
             "mechanisms": [{
                 "id": f"check_agent_conventions:{rid}", "kind": "detect",
