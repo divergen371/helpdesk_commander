@@ -123,6 +123,7 @@ defmodule HelpdeskCommander.MixProject do
       preferred_envs: [
         precommit: :test,
         quality: :test,
+        verify: :test,
         "quality.coverage": :test,
         coveralls: :test,
         "coveralls.detail": :test,
