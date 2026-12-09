@@ -63,7 +63,12 @@ defmodule HelpdeskCommander.Attachments.Storage do
 
     with :ok <- validate_key(key),
          :ok <- File.mkdir_p(quarantine_directory) do
-      File.rename(clean_path, quarantine_path)
+      # すでに隔離側にあるなら戻す必要はない（再実行を冪等にする）。
+      if File.exists?(quarantine_path) do
+        :ok
+      else
+        File.rename(clean_path, quarantine_path)
+      end
     end
   end
 
