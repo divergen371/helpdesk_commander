@@ -37,18 +37,15 @@ defmodule HelpdeskCommander.CI.IntegrationCheckTest do
     assert output =~ "verify_failed"
   end
 
-  test "fails when the base is ahead of the candidate" do
+  test "stops when the base ref does not exist" do
+    # CI のチェックアウトには origin/main が無いことがある。未知の基点は
+    # 成功扱いにせず ERROR（exit 2）で止める。
     {output, status} =
-      run(%{"BASE_REF" => "origin/main", "VERIFY_CMD" => "true", "STRICT_DIRTY" => "0"})
+      run(%{"BASE_REF" => "origin/does-not-exist", "VERIFY_CMD" => "true", "STRICT_DIRTY" => "0"})
 
-    behind = git(["rev-list", "--count", "HEAD..origin/main"]) |> String.to_integer()
-
-    if behind > 0 do
-      assert status == 1, output
-      assert output =~ "base_ahead"
-    else
-      assert status == 0, output
-    end
+    assert status == 2, output
+    assert output =~ ~s("status": "ERROR")
+    assert output =~ "git_failed"
   end
 
   test "fails on an uncommitted change when strict" do
@@ -68,11 +65,6 @@ defmodule HelpdeskCommander.CI.IntegrationCheckTest do
       env: [{"EVIDENCE_PATH", ""} | Enum.to_list(env)],
       stderr_to_stdout: true
     )
-  end
-
-  defp git(args) do
-    {out, 0} = System.cmd("git", args, cd: @root, stderr_to_stdout: true, env: [])
-    String.trim(out)
   end
 
   defp restore(name, nil), do: System.delete_env(name)
