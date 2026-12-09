@@ -29,6 +29,9 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
+          # pull_request の既定は refs/pull/N/merge で、base を取り込んだ
+          # マージコミットになる。PR の head を明示的に見ないと常に緑になる。
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
 
       - name: Fail when the base branch moved ahead of this PR
