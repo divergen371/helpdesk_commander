@@ -114,12 +114,22 @@ PlaceFailed ==
   /\ UNCHANGED <<loc, verdict>>
 
 \* clean/ からの demote が失敗した場合。実体は clean/ に残ったまま failed になる。
-\* 配信は status で拒否するため、実体の位置だけでは防げない。
-PlaceFailedFromClean ==
+\* 配信は status で拒否するため、実体の位置だけでは防げない。判定は引き継ぐ。
+PlaceFailedFromCleanClean ==
+  /\ status \in {"pending", "failed", "clean"}
+  /\ loc = "clean"
+  /\ verdict \in {"none", "clean"}
+  /\ status' = "failed"
+  /\ verdict' = "clean"
+  /\ UNCHANGED loc
+
+\* 感染を検知した直後に demote が失敗した場合。感染バイトが clean/ に残る。
+PlaceFailedFromCleanInfected ==
   /\ status \in {"pending", "failed", "clean"}
   /\ loc = "clean"
   /\ status' = "failed"
-  /\ UNCHANGED <<loc, verdict>>
+  /\ verdict' = "infected"
+  /\ UNCHANGED loc
 
 \* rescan_existing/1 が enqueue に失敗した場合。clean/ の実体は動かさず failed にする。
 RescanEnqueueFailed ==
@@ -158,7 +168,8 @@ Next ==
   \/ WorkerScanErrorFromQuarantine
   \/ WorkerScanErrorFromClean
   \/ PlaceFailed
-  \/ PlaceFailedFromClean
+  \/ PlaceFailedFromCleanClean
+  \/ PlaceFailedFromCleanInfected
   \/ RescanEnqueueFailed
   \/ Sweep
   \/ AdminRescan
@@ -174,11 +185,12 @@ SafetyDownloadOnlyClean ==
   (status = "clean") => (loc = "clean" /\ verdict = "clean")
 
 (***************************************************************************)
-(* 性質 2（隔離）: 感染と判定されたバイトは配信ディレクトリに置かない。         *)
-(* WorkerScanInfectedFromClean が demote するので、状態だけに依存しない。       *)
+(* 性質 2（隔離）: 感染・失敗したバイトは配信しない。                          *)
+(* demote や enqueue が失敗すると実体は clean/ に残り得るため、位置ではなく   *)
+(* status で配信を止める（SafetyDownloadOnlyClean がその保証）。              *)
+(* 旧 InfectedBytesQuarantined / FailedBytesQuarantined は、この失敗経路を     *)
+(* モデル化した時点で反例を持つため削除した（2026-12-09）。                    *)
 (***************************************************************************)
-InfectedBytesQuarantined ==
-  (verdict = "infected") => (loc = "quarantine")
 
 (***************************************************************************)
 (* 性質 3（隔離）: 配信可能な状態のバイトだけを clean/ に置く。                 *)

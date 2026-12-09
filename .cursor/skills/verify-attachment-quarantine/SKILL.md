@@ -11,11 +11,9 @@ description: "Use when a change touches attachment ingest, scanning, storage pro
 
 **害**: 破れると、スキャンで感染と判定されたバイト、または一度も検査していないバイトが利用者に配信される。ウイルス配布とデータ持ち出しに直結する。
 
-**性質 2（安全性・隔離）**: 感染と判定されたバイトは配信ディレクトリ（`clean/`）に置かず、解除（同一会社の管理者による理由付き）以外の経路で `clean` 状態にならない。
+**性質 2（安全性・配信停止）**: 感染または失敗したバイトは配信しない。`place_bytes/3` の demote 失敗や `rescan_existing/1` の enqueue 失敗では実体が `clean/` に残り得るため、位置ではなく `status` で配信を止める（性質 1 がその保証）。
 
-**性質 3（安全性・隔離）**: スキャンが失敗した添付のバイトも配信ディレクトリに残さない。
-
-**害**: 性質 2・3 が破れると、状態フィールド 1 つを頼りに感染バイトが配信ディレクトリに同居する。状態が誤って `clean` に戻る経路（解除・再同期・手作業）が生じた瞬間に配信される。
+**害**: 性質 2 は性質 1 の補強であり、破れると状態フィールド 1 つを頼りに感染バイトが配信ディレクトリに同居する。状態が誤って `clean` に戻る経路（解除・再同期・手作業）が生じた瞬間に配信される。位置だけを不変条件にすると、失敗経路を見落とす。
 
 **性質 4（可用性・掃引、ExUnit が担保）**: 一度 `clean` と判定された添付は、`rescan_outdated/1` の掃引後の再スキャンでも `clean` のまま配信できる。
 
@@ -41,9 +39,9 @@ cd spec && JAR="$(mise where 'http:tla2tools@1.7.4')/tla2tools.jar" && java -XX:
 
 - ツールはリポジトリで固定済み: `tla2tools 1.7.4` は `.mise.toml`（URL 付き）、
   `java temurin-25.0.5.1+2.0.LTS` は `.tool-versions`。fresh checkout では `mise install` だけで揃う
-- jar のパスを本文に直書きしない（`mise where` で解決する。バージョンを上げたら `.tool-versions` も更新する）
-- 状態数は 27 程度、実行は 1 秒未満
-- 安全性だけを見たいとき: `-config attachment_lifecycle.safety.cfg`（性質 1 のみ。他は全性質の cfg で見る）
+- jar のパスを本文に直書きしない（`mise where` で解決する。バージョンを上げたら `.mise.toml` も更新する）
+- 状態数は distinct 13 / generated 56 程度、実行は 1 秒未満
+- 安全性だけを見たいとき: `-config attachment_lifecycle.safety.cfg`（性質 1 のみ。性質 2 は性質 1 の補強としてここで見る）
 
 TLA+ の結果は必ず `/statechart` スキルで読む。違反は最短経路の手順として、通過時は状態遷移図として出る。`/statechart` のコマンドやパスはリリースごとに変わるので、このスキルに写さない。
 
@@ -64,7 +62,9 @@ TLA+ の結果は必ず `/statechart` スキルで読む。違反は最短経路
 | `WorkerScanInfectedFromQuarantine` | `scan/1` の感染側。実体は `quarantine/` のまま |
 | `WorkerScanInfectedFromClean` | 再スキャンで感染を検知。`Storage.demote/1` で `quarantine/` へ戻してから `infected` を書く |
 | `WorkerScanErrorFromQuarantine` / `FromClean` | `Scanner` のエラー。同じく非配信なので実体は `quarantine/` に置く |
-| `PlaceFailed` | `place_bytes/3` の失敗（mkdir・rename エラー）。`clean` を書かず `failed` にする |
+| `PlaceFailed` / `PlaceFailedFromCleanClean` | `place_bytes/3` の失敗（mkdir・rename エラー）。`clean` を書かず `failed` にする。後者は実体が `clean/` に残る |
+| `PlaceFailedFromCleanInfected` | 感染検知後の demote 失敗。感染バイトが `clean/` に残り `failed` になる（配信は status で止める） |
+| `RescanEnqueueFailed` | `rescan_existing/1` の enqueue 失敗。`clean/` の実体を動かさず `failed` にする |
 | `Sweep` | `rescan_outdated/1`。`clean` → `pending`、実体には触らない |
 | `AdminRescan` | `rescan/2`。`failed` → `pending` |
 | `Override` | `override_infected/3`。`promote/1` + `clean` 書き込み（監査イベント付き） |
@@ -91,7 +91,7 @@ TLA+ の結果は必ず `/statechart` スキルで読む。違反は最短経路
 
 修正内容: `scan_source/1` が実体を `quarantine/` → `clean/` の順に探す、`place_bytes/3` が非配信時に `Storage.demote/1` で隔離へ戻す、置き直し失敗は `clean` を書かず `failed`、`rescan_existing/1` は実体消失を `failed`（`missing_storage`）にする。
 
-再発防止: `test/helpdesk_commander/helpdesk/attachments_rescan_storage_test.exs`（5 件）。**この所見を再現するコードに戻すと、このテストと TLA+ の `FailedBytesQuarantined` が同時に落ちる。**
+再発防止: `test/helpdesk_commander/helpdesk/attachments_rescan_storage_test.exs`（5 件）。**この所見を再現するコードに戻すと、このテストと TLA+ の `SafetyDownloadOnlyClean` が同時に落ちる。**
 
 **同じクラスの 2 箇所目（`abf6eba` で修正）**: 許可リスト・キャッシュヒットで既知の clean として作る `create_with_status/6` も `Storage.promote/1` の戻り値を捨てていた。promote に失敗しても `clean` を名乗るため、`downloadable?/1` は true、`download_path/1` は存在しない `clean/` パスを返していた。`place_created/2` で `failed`（`storage_promote_failed`）に落とし、回帰テストを 1 件追加（`clean/` を `0o500` にして EACCES を起こす）。モデルにも `IngestKnownClean` / `IngestKnownCleanPromoteFails` として現れている。
 
@@ -107,3 +107,5 @@ TLA+ の結果は必ず `/statechart` スキルで読む。違反は最短経路
 ## 変更が意図的だった場合
 
 性質そのものを変えるときは、旧文面・新文面・根拠（doc コメント / テスト / コミットメッセージ）をこのスキルに残す。根拠なしに性質を弱めない。
+
+**2026-12-09、性質 2・3 を位置から配信可否へ変更**: `PlaceFailedFromCleanInfected` と `RescanEnqueueFailed` を追加したところ、`InfectedBytesQuarantined` / `FailedBytesQuarantined`（位置の不変条件）が反例を持った。実コードは demote 失敗時に `status = failed` として配信を止めるが、実体は `clean/` に残る。旧文面は「実体を clean/ に置かない」、新文面は「感染・失敗は配信しない（性質 1 が保証）」、根拠は `attachments.ex` の `place_bytes/3` と `rescan_existing/1`。
