@@ -1,11 +1,11 @@
 ---
 id: HC-44
 title: Local-first Trunk-Based Development の段階導入
-status: In Progress
+status: Done
 assignee:
   - '@commandcode'
 created_date: '2026-12-07T15:41:15Z'
-updated_date: '2026-12-09T16:31:28Z'
+updated_date: '2026-12-14T14:16:59Z'
 labels:
   - quality
   - ops
@@ -38,8 +38,8 @@ ordinal: 51000
 
 ## Definition of Done
 <!-- DOD:BEGIN -->
-- [ ] #1 テストが通る
-- [ ] #2 ドキュメントを更新する
+- [x] #1 テストが通る
+- [x] #2 ドキュメントを更新する
 - [ ] #3 既存機能の回帰がない
 <!-- DOD:END -->
 
@@ -60,3 +60,9 @@ ordinal: 51000
 
 【統合完了】PR #20（依存勧告）、#18（mix verify / up_to_date / docs テスト）、#19（添付修正を添付スライスに絞って force-push）、#22（phoenix_live_view 勧告）、#21（監査記録・規約検査）を main に squash 統合。PR #18 は preferred_envs と up_to_date の PR head 比較、mix verify の sobelow/npm audit 追加を経て通過。PR #19 は 19 コミットから添付 5 コミットへ絞り、demote の冪等化、TLA+ の失敗遷移、tla2tools の .mise.toml 移行を追加。本 PR で Trunk 運用（TRUNK_POLICY / check_integration）を統合する。
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Local-first TBD の段階 1-3 を導入した。mix verify を検証入口に一本化（sobelow / npm audit 含む）、PR #18/#19/#20/#21/#22/#23 を分割・統合し長命ブランチを解消、Trail 規約（docs/TRUNK_POLICY.md）とローカル統合制御（priv/ci/check_integration.exs）を追加した。実測: 全 PR が CI と Pullfrog 承認を通過、main の mix precommit 525 passed、監査ゲート phase 0-7 PASS。残件: prototype/ticket-detail-liveview の扱い、ローカル dialyzer PLT の再生成、段階 4-6 の未到達（証跡の独立保護、deploy、第三者レビューの常設化）。
+<!-- SECTION:FINAL_SUMMARY:END -->
